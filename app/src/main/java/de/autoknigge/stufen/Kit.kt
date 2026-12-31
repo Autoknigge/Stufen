@@ -104,13 +104,38 @@ open class BaseActivity : AppCompatActivity() {
         addView(a, LinearLayout.LayoutParams(0, -2, 1f)); addView(b, LinearLayout.LayoutParams(0, -2, 1f))
     }
 
+    /** Glänzende 3D-Kachel in Stufenfarbe: Schatten, Goldrahmen, gewölbte Fläche, Glanzlicht. */
+    private fun tile3d(base: Int): android.graphics.drawable.Drawable {
+        fun g(o: GradientDrawable.Orientation, vararg c: Int, r: Float) = GradientDrawable(o, c).apply { cornerRadius = r }
+        val r = dp(18).toFloat(); val r2 = dp(15).toFloat()
+        val light = androidx.core.graphics.ColorUtils.blendARGB(base, Color.WHITE, 0.28f)
+        val dark = androidx.core.graphics.ColorUtils.blendARGB(base, Color.BLACK, 0.45f)
+        val layers = arrayOf<android.graphics.drawable.Drawable>(
+            GradientDrawable().apply { setColor(0x99000000.toInt()); cornerRadius = r },
+            g(GradientDrawable.Orientation.TL_BR, 0xFFFFF3BD.toInt(), 0xFFD9A93A.toInt(), 0xFF4A2E10.toInt(), r = r),
+            g(GradientDrawable.Orientation.TOP_BOTTOM, light, base, dark, r = r2),
+            g(GradientDrawable.Orientation.TL_BR, 0x33FFFFFF, 0x00FFFFFF, 0x33000000, r = r2),
+            GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0x80FFFFFF.toInt(), 0x05FFFFFF)).apply {
+                cornerRadii = floatArrayOf(dp(12).toFloat(), dp(12).toFloat(), dp(12).toFloat(), dp(12).toFloat(), dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat(), dp(24).toFloat())
+            }
+        )
+        return android.graphics.drawable.LayerDrawable(layers).apply {
+            setLayerInset(0, dp(3), dp(7), 0, 0)
+            setLayerInset(1, 0, 0, dp(3), dp(6))
+            setLayerInset(2, dp(3), dp(3), dp(6), dp(9))
+            setLayerInset(3, dp(3), dp(3), dp(6), dp(9))
+            setLayerInset(4, dp(9), dp(6), dp(12), 0)
+            setLayerHeight(4, dp(30)); setLayerGravity(4, Gravity.TOP)
+        }
+    }
+
     fun levelChip(l: Level, tag: String = "", onClick: () -> Unit): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-        background = GradientDrawable().apply { setColor(l.color); cornerRadius = dp(16).toFloat(); setStroke(dp(2), 0xFFC9A648.toInt()) }
-        setPadding(dp(14), dp(12), dp(14), dp(12))
+        background = tile3d(l.color)
+        setPadding(dp(18), dp(14), dp(22), dp(24))
         layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) }
-        addView(TextView(context).apply { text = "${l.v}"; textSize = 15f; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD); minWidth = dp(46) })
-        addView(TextView(context).apply { text = l.name + tag; textSize = 18f; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD) }, LinearLayout.LayoutParams(0, -2, 1f))
+        addView(TextView(context).apply { text = "${l.v}"; textSize = 15f; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD); minWidth = dp(46); setShadowLayer(3f, 0f, 2f, 0xAA000000.toInt()) })
+        addView(TextView(context).apply { text = l.name + tag; textSize = 18f; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD); setShadowLayer(3f, 0f, 2f, 0xAA000000.toInt()) }, LinearLayout.LayoutParams(0, -2, 1f))
         addView(TextView(context).apply { text = "›"; textSize = 22f; setTextColor(Color.WHITE) })
         setOnClickListener { onClick() }
     }
