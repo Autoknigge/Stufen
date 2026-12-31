@@ -18,8 +18,9 @@ class TiefeActivity : BaseActivity() {
 
     override fun onDestroy() { timer?.cancel(); super.onDestroy() }
 
-    private fun reset() { timer?.cancel(); content.removeAllViews(); clips = null; content.post { content.addView(voiceToggle(), 0); if (!inHub) { val c = clips; if (c != null && voice.on) voice.playClips(this, c) else speakScreen() } } }
+    private fun reset() { timer?.cancel(); content.removeAllViews(); clips = null; silent = false; content.post { content.addView(voiceToggle(), 0); if (!inHub) { val c = clips; if (c != null && voice.on) voice.playClips(this, c) else if (!silent) speakScreen() } } }
     private var clips: List<Int>? = null
+    private var silent = false
     private var inHub = false
 
     private fun back() = text("‹ Zurück zur Übersicht", 14f, GOLD, top = 14).apply { gravity = Gravity.CENTER; setPadding(dp(8), dp(10), dp(8), dp(10)); setOnClickListener { hub() } }
@@ -77,6 +78,7 @@ class TiefeActivity : BaseActivity() {
 
     private fun seufzer() {
         inHub = false; reset()
+        silent = true
         content.addView(text("Schritt 1 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Ausatmen", 24f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
         content.addView(text("Atme zweimal hörbar mit einem Seufzer durch den geöffneten Mund aus. Lass die Schultern sinken.", 18f, TEXT, top = 16).apply { gravity = Gravity.CENTER })
