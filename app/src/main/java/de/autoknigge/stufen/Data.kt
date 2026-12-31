@@ -195,6 +195,9 @@ object Data {
         Moment("Mein kleiner Beitrag", "Du musst die Welt nicht retten. Ein freundliches Wort kann reichen.", "Tu heute etwas Kleines, das für einen anderen Menschen den Tag leichter macht.", "Was ist durch mein Dasein heute ein wenig besser geworden?"),
         Moment("Wer bemerkt das?", "Immer wenn du bemerkst, dass du dich ärgerst, bist du in diesem Moment schon ein kleines Stück weiter als der Ärger.", "Sage heute dreimal innerlich: „Da ist Ärger“, „Da ist Sorge“ oder „Da ist Eile“, statt „Ich bin …“.", "Was habe ich heute an mir bemerkt, ohne es sofort zu ändern?"),
         Moment("Mehr als der Moment", "Ein schwieriger Moment ist nicht dein ganzes Leben. Du bist der Raum, in dem er auftaucht.", "Frage dich einmal am Tag: Wer nimmt gerade wahr, was ich erlebe?", "Was hat sich verändert, als ich das gefragt habe?"),
+        Moment("Zu Gast im Körper", "Dein Körper ist dein vorübergehendes Zuhause und dein Instrument. Du darfst ihn pflegen und wertschätzen, ohne dich auf ihn zu reduzieren.", "Danke heute deinem Körper für eine Sache, die er für dich getan hat.", "Was habe ich heute von mir erlebt, das mehr ist als mein Körper?"),
+        Moment("Nur ein Gedanke", "Ein Gedanke ist nicht automatisch wahr. Er erscheint, bleibt kurz und geht wieder, wenn du ihn nicht festhältst.", "Beginne heute einen belastenden Gedanken innerlich mit: „Ich habe den Gedanken, dass …“.", "Welchen Gedanken habe ich heute zu ernst genommen?"),
+        Moment("Wer wäre ich ohne?", "Wer wärst du in diesem Moment, wenn du diesen Gedanken nicht für deine Identität hieltest?", "Stelle die Frage einmal, wenn du dich verteidigen oder beweisen willst.", "Was hat sich verändert, als ich die Frage stellte?"),
         Moment("Spannung bemerken", "Verspannung ist oft Gedanken-Stau. Ein bewusster Atemzug löst manches.", "Lass beim Ausatmen die Schultern fallen. Wiederhole das fünfmal.", "Wann hat mir heute eine Pause gutgetan?")
     )
 

@@ -73,7 +73,8 @@ class CheckActivity : BaseActivity() {
         content.addView(card(
             text("Wer nimmt das wahr?", 16f, GOLD, true, 0),
             text("Du erlebst gerade: ${l.name}. Kannst du dieses Erleben bemerken, ohne dich ganz damit gleichzusetzen? Du bist nicht die Stelle auf der Skala. Du bist die, die sie anschaut.", 15f, TEXT, top = 6),
-            button("Zur Übung: Beobachten", R.drawable.bg_tile_gruen) { startActivity(Intent(this, BeobachterActivity::class.java)) }.apply { setTextColor(TEXT) }
+            button("Zur Übung: Beobachten", R.drawable.bg_tile_gruen) { startActivity(Intent(this, BeobachterActivity::class.java)) }.apply { setTextColor(TEXT) },
+            button("Zurück zum Sein", R.drawable.bg_tile_ocker) { startActivity(Intent(this, SeinActivity::class.java)) }
         ))
         content.addView(text("Dein Ergebnis beschreibt deine momentane Selbstwahrnehmung, nicht deine Persönlichkeit und nicht deinen dauerhaften Entwicklungsstand. Morgen kann es anders sein.", 13.5f, DIM))
         content.addView(card(
