@@ -43,10 +43,6 @@ class BeobachterActivity : BaseActivity() {
             "Ich brauche Anerkennung." to "Ich erkenne mein Bedürfnis nach Anerkennung."
         ).forEach { (a, b) -> content.addView(card(text("Identifikation", 12f, DIM, top = 0), text(a, 15.5f, TEXT, top = 0), text("Beobachtung", 12f, DIM, top = 8), text(b, 15.5f, GOLD, true, 0))) }
         content.addView(text("Das bedeutet nicht, dass Gefühle unwirklich sind oder verschwinden sollen. Es bedeutet, dass du ihnen nicht vollständig ausgeliefert sein musst.", 14.5f, TEXT, top = 14))
-        content.addView(card(
-            text("Ein Hinweis", 14f, GOLD, true, 0),
-            text("Das ist eine Übungsperspektive aus der Achtsamkeit und der Philosophie, keine wissenschaftliche Behauptung. Wenn sich eine Übung unwirklich, abgetrennt oder beängstigend anfühlt, höre auf, öffne die Augen und spüre deine Füße. Bei Beschwerden hole bitte ärztliche Hilfe.", 13.5f, TEXT, top = 6)
-        ))
         content.addView(button("Vertiefen: Tiefe Gefühlsarbeit", R.drawable.bg_tile_gruen) { startActivity(android.content.Intent(this, TiefeActivity::class.java)) }.apply { setTextColor(TEXT) })
         content.addView(button("Die Reise noch einmal lesen", R.drawable.bg_tile_ocker) { startActivity(android.content.Intent(this, ReiseActivity::class.java)) })
         hintBox()

@@ -42,8 +42,6 @@ class SeinActivity : BaseActivity() {
         return c
     }
 
-    private fun safety() = text("Wenn sich eine Übung unwirklich, abgetrennt oder beängstigend anfühlt: aufhören, die Füße spüren, die Augen öffnen und dich im Raum umsehen.", 12.5f, DIM, top = 14)
-
     private fun notes() = org.json.JSONArray(prefs.getString("sein_notes", "[]"))
 
     private fun addNote(head: String, body: String) {
@@ -61,10 +59,6 @@ class SeinActivity : BaseActivity() {
         content.addView(card(
             text("Du musst nicht werden, was du bereits bist.", 17f, TEXT, true, 0),
             text("Gedanken kommen und gehen. Gefühle entstehen und vergehen. Dein Körper verändert sich, Rollen wechseln, Überzeugungen wandeln sich. Was bleibt, ist das Wahrnehmen, in dem all das stattfindet.\n\nDein Körper ist dabei kein Feind. Er ist dein vorübergehendes Zuhause und das Instrument, durch das du das Leben erfährst. Du bist Gast in ihm.", 15.5f, TEXT, top = 8).apply { setLineSpacing(0f, 1.15f) }
-        ))
-        content.addView(card(
-            text("Ein ehrlicher Hinweis", 14f, GOLD, true, 0),
-            text("Das ist eine spirituell-philosophische Grundannahme dieser App, keine wissenschaftlich nachgewiesene Aussage über das Wesen des Bewusstseins. Du musst sie nicht glauben. Prüfe sie an deiner eigenen Erfahrung. Die App ersetzt keine Therapie.", 13.5f, TEXT, top = 6)
         ))
         content.addView(button("1  Die fünf Erkenntnisschritte") { step(0) })
         content.addView(button("2  Verwechslungs-Detektor", R.drawable.bg_tile_ocker) { detDo(0) })
@@ -124,7 +118,6 @@ class SeinActivity : BaseActivity() {
         content.addView(inp)
         content.addView(button(if (i + 1 < steps.size) "Speichern und weiter" else "Speichern und abschließen") { addNote(s.title, inp.text.toString()); if (i + 1 < steps.size) step(i + 1) else fertig() })
         content.addView(button("Weiter ohne Notiz", R.drawable.bg_tile_ocker) { if (i + 1 < steps.size) step(i + 1) else fertig() })
-        content.addView(safety())
         content.addView(back())
     }
 
@@ -313,7 +306,6 @@ class SeinActivity : BaseActivity() {
             text("Erkenne das Sein. Durchschaue die Identifikation. Erlebe das Leben bewusst.", 19f, GOLD, true, 16)
         ))
         content.addView(centered("Eine Einladung zur Selbsterkenntnis, keine Selbstoptimierung.", 13.5f, DIM, top = 10))
-        content.addView(centered("Eine spirituell-philosophische Grundannahme, keine wissenschaftliche Aussage.", 12.5f, DIM, top = 4))
         content.addView(back())
     }
 

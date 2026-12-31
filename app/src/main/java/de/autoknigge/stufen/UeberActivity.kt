@@ -15,7 +15,7 @@ class UeberActivity : BaseActivity() {
         content.addView(card(
             text("Leitbild", 17f, GOLD, true, 0),
             text("Unser Körper ist unser vorübergehendes Zuhause, das Instrument, durch das wir das Leben erfahren und gestalten. Es geht nicht darum, jemand anderes zu werden, sondern immer weniger mit dem verwechselt zu werden, was wir nicht sind. Erkenne das Sein. Durchschaue die Identifikation. Erlebe das Leben bewusst.", 15.5f, TEXT, top = 10),
-            text("Eine Einladung zur Selbsterkenntnis, keine Selbstoptimierung. Eine spirituell-philosophische Grundannahme, keine wissenschaftliche Aussage.", 13f, DIM, top = 8),
+            text("Eine Einladung zur Selbsterkenntnis, keine Selbstoptimierung.", 13f, DIM, top = 8),
             text("Zwei Leitsätze", 16f, GOLD, true, 16),
             text("Du kannst dein Leben verändern, ohne dich selbst zu erkennen. Du kannst dich selbst erkennen, ohne dein Leben zu verändern. Wirkliche Entwicklung beginnt dort, wo beides zusammenkommt.", 15.5f, TEXT, top = 10),
             text("Du bist nicht nur das, was du denkst, fühlst und erlebst. Du kannst lernen, dein eigenes Erleben bewusst wahrzunehmen und dadurch freier mit dir selbst und der Welt umzugehen.", 15.5f, GOLD, true, 12)
