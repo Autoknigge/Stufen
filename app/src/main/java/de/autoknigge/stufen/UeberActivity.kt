@@ -27,7 +27,7 @@ class UeberActivity : BaseActivity() {
             text("2. Deine eigene Erfahrung", 15.5f, TEXT, true, 10),
             text("Dein Spüren, deine Beobachtung und deine Notizen. Du bist die Expertin oder der Experte für dein Leben.", 14.5f, DIM, top = 2),
             text("3. Das Denkmodell", 15.5f, TEXT, true, 10),
-            text("Die Stufenskala geht auf den Arzt David Hawkins zurück. Sie ist ein spirituelles Denkmodell. Ihre Zahlen sind wissenschaftlich nicht als Messverfahren belegt.", 14.5f, DIM, top = 2)
+            text("Die Stufenskala geht auf den Arzt David Hawkins zurück. Sie ist ein spirituelles Denkmodell.", 14.5f, DIM, top = 2)
         ))
         content.addView(card(
             text("Ohne Leistungsdruck", 17f, GOLD, true, 0),

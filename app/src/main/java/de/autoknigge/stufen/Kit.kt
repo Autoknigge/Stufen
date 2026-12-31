@@ -195,7 +195,7 @@ open class BaseActivity : AppCompatActivity() {
         layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) }
     }
 
-    fun hintBox() { content.addView(text(Data.HINT, 12.5f, DIM, top = 14)) }
+    fun hintBox() { /* Fussnoten-Hinweis bewusst entfernt */ }
 }
 
 /** Tagebuch: Einträge als JSON in den privaten App-Einstellungen. */

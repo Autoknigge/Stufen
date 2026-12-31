@@ -40,10 +40,6 @@ class TiefeActivity : BaseActivity() {
         inHub = true; reset()
         content.addView(image(R.drawable.img_gefuehl, 140, 0))
         content.addView(text("Wenn du Gefühle nicht wegschiebst, sondern ihnen Raum gibst, öffnet sich darunter oft etwas Ruhigeres. Diese Übung führt dich Schritt für Schritt hinein.", 15.5f, TEXT))
-        content.addView(card(
-            text("Bitte beachten", 14f, GOLD, true, 0),
-            text("Tiefes Fühlen kann intensiv sein. Übe nur, wenn du dich gerade stabil fühlst. Bei akuter Krise, starker Verzweiflung oder belastenden Erlebnissen (Trauma) übe nicht allein, sondern mit professioneller Begleitung. Du kannst jederzeit pausieren. Die Telefonseelsorge ist rund um die Uhr erreichbar: 0800 111 0 111.", 13.5f, TEXT, top = 6)
-        ))
         content.addView(button("Allein mit der App") { intro() })
         content.addView(button("Zu zweit: Begleitung", R.drawable.bg_tile_ocker) { partner() })
         content.addView(button("Die Tiefen-Leiter", R.drawable.bg_tile_gruen) { leiter() }.apply { setTextColor(TEXT) })
