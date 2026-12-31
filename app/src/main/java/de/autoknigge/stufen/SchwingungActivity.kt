@@ -7,6 +7,7 @@ class SchwingungActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         page("Schwingung anheben")
+        content.addView(image(R.drawable.img_stufen2, 160))
         content.addView(card(
             text("Ein Bild für deine innere Weite", 17f, GOLD, true, 0),
             text("„Schwingung“ ist hier eine Bildsprache für Stimmung und innere Weite. Du kannst sie nicht messen, aber du kannst spüren, ob du dich gerade eng oder weit fühlst. Es gibt keine Hertz-Zahl und keine Garantie. Die Übungen sind einfache Aufmerksamkeitsübungen.", 15f, TEXT, top = 8)

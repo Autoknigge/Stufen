@@ -7,6 +7,7 @@ class SelbstActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         page("Selbsterkenntnis")
+        content.addView(image(R.drawable.img_schatten, 150))
         content.addView(text("Hier schaust du genauer hin: Was hält mich fest, und wie echt sind meine guten Tage?", 15f, TEXT))
         val typ = Types.get(this)
         content.addView(card(text("🔷 Enneagramm (optional)", 18f, GOLD, true, 0),

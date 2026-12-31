@@ -7,6 +7,7 @@ class ScaleActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         page("Die Stufen")
+        content.addView(image(R.drawable.img_stufen, 150))
         content.addView(text("Von unten nach oben: von Überleben über Wandel zu Gestalten. Tippe auf eine Stufe.", 15f, TEXT))
         val typ = Types.get(this)
         val lens = intent.getBooleanExtra("lens", false) && typ != null

@@ -15,6 +15,7 @@ class CheckActivity : BaseActivity() {
 
     private fun showStart() {
         content.removeAllViews()
+        content.addView(image(R.drawable.img_standort, 150))
         content.addView(text("Wie möchtest du dich einordnen?", 18f, GOLD, true, 4))
         content.addView(text("Beides ist eine Selbsteinschätzung und gilt nur für heute.", 14f, DIM))
         content.addView(button("8 Fragen beantworten") { q = 0; answers.fill(-1); showQuestion() })

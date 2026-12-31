@@ -115,6 +115,25 @@ open class BaseActivity : AppCompatActivity() {
         setOnClickListener { onClick() }
     }
 
+    fun image(res: Int, heightDp: Int, top: Int = 6): android.widget.ImageView = android.widget.ImageView(this).apply {
+        setImageResource(res); scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+        outlineProvider = object : android.view.ViewOutlineProvider() {
+            override fun getOutline(v: View, o: android.graphics.Outline) { o.setRoundRect(0, 0, v.width, v.height, dp(16).toFloat()) }
+        }
+        clipToOutline = true
+        layoutParams = LinearLayout.LayoutParams(-1, dp(heightDp)).apply { topMargin = dp(top) }
+    }
+
+    /** Bild-Kachel mit Titel und Dauer, wie im Entwurf. */
+    fun imageTile(res: Int, title: String, sub: String, onClick: () -> Unit): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(5), dp(5), dp(5), dp(8))
+        addView(image(res, 120, 0))
+        addView(TextView(context).apply { text = title; textSize = 16f; setTypeface(typeface, Typeface.BOLD); setTextColor(TEXT); setPadding(dp(2), dp(6), 0, 0) })
+        addView(TextView(context).apply { text = sub; textSize = 12.5f; setTextColor(DIM); setPadding(dp(2), 0, 0, 0) })
+        setOnClickListener { onClick() }
+    }
+
     fun hintBox() { content.addView(text(Data.HINT, 12.5f, DIM, top = 14)) }
 }
 

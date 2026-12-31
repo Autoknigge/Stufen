@@ -21,6 +21,7 @@ class RaumActivity : BaseActivity() {
     private fun step1() {
         content.removeAllViews()
         content.addView(dots(1))
+        content.addView(image(R.drawable.img_gefuehl, 140))
         content.addView(text("Schritt 1 von 3: Entkoppeln", 13f, DIM, top = 0))
         content.addView(text("Benenne es als Ereignis", 20f, GOLD, true, 6))
         content.addView(text("Nicht „Ich bin wütend“, sondern „Da ist gerade Ärger.“ Du bist mehr als das, was gerade durch dich zieht. Was ist da?", 15.5f, TEXT))

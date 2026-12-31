@@ -55,6 +55,7 @@ class DiaryActivity : BaseActivity() {
     private fun render() {
         content.removeAllViews()
         val all = Diary.all(this)
+        content.addView(image(R.drawable.img_tagebuch, 130, 0))
         content.addView(text("Dein Verlauf bleibt auf diesem Handy.", 14f, DIM, top = 0))
         content.addView(button("＋ Eintrag hinzufügen") { add() })
         if (all.isEmpty()) {
