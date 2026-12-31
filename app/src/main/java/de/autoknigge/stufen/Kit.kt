@@ -31,6 +31,7 @@ open class BaseActivity : AppCompatActivity() {
     lateinit var ads: AdManager
     lateinit var adLink: TextView
     lateinit var rootView: LinearLayout
+    lateinit var adBox: FrameLayout
 
     fun page(title: String, startAd: Boolean = false, autoStart: Boolean = true) {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundResource(R.drawable.bg_screen) }
@@ -44,7 +45,7 @@ open class BaseActivity : AppCompatActivity() {
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(4), dp(14), dp(14)) }
         scroll.addView(content)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
-        val adBox = FrameLayout(this).apply { setBackgroundResource(R.drawable.bg_ad); minimumHeight = dp(60) }
+        adBox = FrameLayout(this).apply { setBackgroundResource(R.drawable.bg_ad); minimumHeight = dp(60) }
         root.addView(adBox, LinearLayout.LayoutParams(-1, -2))
         adLink = TextView(this)
         setContentView(root)

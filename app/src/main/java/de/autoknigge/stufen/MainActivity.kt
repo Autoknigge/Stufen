@@ -68,7 +68,7 @@ class MainActivity : BaseActivity() {
         links.addView(adLink)
         content.addView(links)
         // Der Link wird erst im Start-Ablauf an die AdManager-Instanz gebunden.
-        ads = AdManager(this, rootView.getChildAt(2) as android.widget.FrameLayout, adLink, true)
+        ads = AdManager(this, adBox, adLink, true)
         content.addView(text("Kostenlos, finanziert durch Werbung. Einstellungen jederzeit änderbar.", 12.5f, TEXT).apply { gravity = Gravity.CENTER })
 
         val slot = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = android.view.View.GONE
