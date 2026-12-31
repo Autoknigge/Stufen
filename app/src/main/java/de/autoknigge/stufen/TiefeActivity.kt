@@ -99,7 +99,7 @@ class TiefeActivity : BaseActivity() {
 
     private fun spiegeln() {
         inHub = false; reset()
-        if (aware.contains("Atems")) clips = listOf(R.raw.n03, R.raw.n04, R.raw.n05)
+        if (aware.contains("Atems")) clips = listOf(R.raw.n02, R.raw.n03, R.raw.n04, R.raw.n05)
         content.addView(text("Schritt 3 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Du bist dir $aware bewusst.", 24f, TEXT, true, 14).apply { gravity = Gravity.CENTER })
         content.addView(text("Bleibe einen Moment dabei. Du kannst dir auch weiter dessen bewusst sein, was gerade da ist.\n\nDu kannst auch tiefer fühlen.\n\nDu kannst offen sein, oder gespannt, ob sich ein Gefühl zeigt.", 17f, TEXT, top = 16).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f) })
