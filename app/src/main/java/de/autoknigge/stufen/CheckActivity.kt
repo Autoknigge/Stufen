@@ -74,6 +74,13 @@ class CheckActivity : BaseActivity() {
             text("Deine nächsten Schritte" + (n?.let { " Richtung ${it.name}" } ?: ""), 16f, GOLD, true, 0),
             *l.steps.mapIndexed { i, s -> text("${i + 1}. $s", 16f, TEXT, top = 10) }.toTypedArray()
         ))
+        if (l.v <= 75) content.addView(card(
+            text("Zuerst Entlastung statt Leistung", 16f, GOLD, true, 0),
+            text("Auf dieser Stufe zählt zuerst, dass du dich erholst. Du musst nichts „hochschalten“ und nicht dankbar sein.\n• Trinke ein Glas Wasser.\n• Ruhe dich aus oder schlafe, wenn du kannst.\n• Sage etwas ab, das dich gerade überfordert.\n• Du darfst allein sein, oder sprich mit einem vertrauten Menschen.", 15f, TEXT, top = 8)
+        ))
+        content.addView(button("Ego-Film lösen: Raum-Check (3 Schritte)", R.drawable.bg_tile_gruen) {
+            startActivity(Intent(this, RaumActivity::class.java).putExtra("v", l.v))
+        }.apply { setTextColor(TEXT) })
         var trig = ""
         val typ = Types.get(this)
         if (typ != null) content.addView(card(
