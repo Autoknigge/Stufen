@@ -77,7 +77,6 @@ class TiefeActivity : BaseActivity() {
 
     private fun seufzer() {
         inHub = false; reset()
-        clips = listOf(R.raw.s01)
         content.addView(text("Schritt 1 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Ausatmen", 24f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
         content.addView(text("Atme zweimal hörbar mit einem Seufzer durch den geöffneten Mund aus. Lass die Schultern sinken.", 18f, TEXT, top = 16).apply { gravity = Gravity.CENTER })
@@ -90,7 +89,7 @@ class TiefeActivity : BaseActivity() {
 
     private fun frage() {
         inHub = false; reset()
-        clips = listOf(R.raw.s02)
+        clips = listOf(R.raw.n01)
         content.addView(text("Schritt 2 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Wessen bist du dir bewusst?", 24f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
         content.addView(text("Wähle, was gerade am deutlichsten da ist.", 15.5f, TEXT, top = 10).apply { gravity = Gravity.CENTER })
@@ -100,7 +99,7 @@ class TiefeActivity : BaseActivity() {
 
     private fun spiegeln() {
         inHub = false; reset()
-        if (aware.contains("Atems")) clips = listOf(R.raw.s03, R.raw.s04, R.raw.s05, R.raw.s06)
+        if (aware.contains("Atems")) clips = listOf(R.raw.n03, R.raw.n04, R.raw.n05)
         content.addView(text("Schritt 3 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Du bist dir $aware bewusst.", 24f, TEXT, true, 14).apply { gravity = Gravity.CENTER })
         content.addView(text("Bleibe einen Moment dabei. Du kannst dir auch weiter dessen bewusst sein, was gerade da ist.\n\nDu kannst auch tiefer fühlen.\n\nDu kannst offen sein, oder gespannt, ob sich ein Gefühl zeigt.", 17f, TEXT, top = 16).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f) })
@@ -123,7 +122,7 @@ class TiefeActivity : BaseActivity() {
 
     private fun ueberlassen() {
         inHub = false; reset()
-        clips = listOf(R.raw.s07, R.raw.s08, R.raw.s09, R.raw.s10)
+        clips = listOf(R.raw.n06, R.raw.n07, R.raw.n08, R.raw.n09)
         content.addView(text("Schritt 5 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text(feeling, 26f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
         content.addView(text("Du kannst dich diesem Gefühl überlassen.\n\nDu kannst es vollständig annehmen.\n\nDu kannst gespannt sein, wie stark es in dir ist.\n\nUnd das kann dir helfen, tiefer anzukommen.", 18f, TEXT, top = 18).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.25f) })
@@ -143,7 +142,7 @@ class TiefeActivity : BaseActivity() {
 
     private fun ende() {
         inHub = false; reset()
-        clips = listOf(R.raw.s11)
+        clips = listOf(R.raw.n10)
         content.addView(card(
             text("Du kannst jetzt die Augen öffnen.", 21f, GOLD, true, 0),
             text("Spüre deine Füße und deine Hände. Sieh dich im Raum um. Atme ruhig. Trinke etwas Wasser.\n\nDas Öffnen der Augen ist das Zeichen, zurück im Alltag anzukommen. Nimm mit, was du erlebt hast, ohne es einordnen zu müssen.", 16.5f, TEXT, top = 10)
