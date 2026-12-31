@@ -22,7 +22,7 @@ class MainActivity : BaseActivity() {
         val logo = android.widget.FrameLayout(this)
         logo.addView(android.widget.ImageView(this).apply {
             setImageResource(R.drawable.header_logo); adjustViewBounds = true
-            contentDescription = "Stufen der Selbstreflexion"
+            contentDescription = "Stufen des Bewusstseins"
         }, android.widget.FrameLayout.LayoutParams(-1, -2))
         logo.addView(TextView(this).apply {
             text = (v ?: "").split(".").take(2).joinToString("."); textSize = 12f; setTextColor(GOLD)
