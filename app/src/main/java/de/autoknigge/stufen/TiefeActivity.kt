@@ -176,10 +176,6 @@ class TiefeActivity : BaseActivity() {
             "„Und das kann dir helfen, tiefer anzukommen.“",
             "Am Ende: „Du kannst jetzt die Augen öffnen.“"
         ).forEachIndexed { i, s -> content.addView(card(text("${i + 1}. $s", 15.5f, TEXT, top = 0))) }
-        content.addView(card(
-            text("Wichtig", 14f, GOLD, true, 0),
-            text("Beide dürfen jederzeit abbrechen. Gebt der erlebenden Person danach Zeit, Wasser und einen kurzen Austausch. Die Begleitung ersetzt keine Therapie. Bei starker Belastung bitte professionelle Hilfe holen.", 13.5f, TEXT, top = 6)
-        ))
         content.addView(back())
     }
 }

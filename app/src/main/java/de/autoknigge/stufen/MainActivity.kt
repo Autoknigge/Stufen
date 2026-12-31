@@ -24,10 +24,19 @@ class MainActivity : BaseActivity() {
             setImageResource(R.drawable.header_logo); adjustViewBounds = true
             contentDescription = "Stufen des Bewusstseins"
         }, android.widget.FrameLayout.LayoutParams(-1, -2))
-        logo.addView(TextView(this).apply {
+        val ver = TextView(this).apply {
             text = (v ?: "").split(".").take(2).joinToString("."); textSize = 12f; setTextColor(GOLD)
-            layoutParams = android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { leftMargin = dp(22); bottomMargin = dp(12) }
-        })
+            layoutParams = android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { leftMargin = dp(12); bottomMargin = dp(44) }
+        }
+        logo.addView(ver)
+        // Version im freien Streifen links neben "Sich selbst besser verstehen" (ca. 4 % von links, 74 % von oben)
+        logo.post {
+            val w = logo.width
+            if (w > 0) (ver.layoutParams as android.widget.FrameLayout.LayoutParams).apply {
+                leftMargin = (w * 0.035f).toInt(); bottomMargin = (w * 0.581f * 0.255f - dp(8)).toInt()
+                ver.layoutParams = this
+            }
+        }
         content.addView(logo)
         content.addView(text("Wer bin ich, wenn ich für einen Augenblick aufhöre, mich mit meinen Gedanken, Gefühlen und meiner Geschichte zu identifizieren?", 17f, GOLD, true, 10).apply { gravity = Gravity.CENTER })
         content.addView(text("Du bist nicht nur das, was du denkst, fühlst und erlebst. Du kannst dein Erleben wahrnehmen.", 15.5f, TEXT, top = 4).apply { gravity = Gravity.CENTER })

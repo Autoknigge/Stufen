@@ -175,7 +175,7 @@ object Data {
         "Gestalten" to "Ab 500, von Liebe bis Frieden. Innere Weite, Verbundenheit und Freude. Auch das ist eine Richtung, kein Dauerzustand.",
         "Begleitgefühl" to "Das Gefühl, das typischerweise zu einer Stufe gehört, zum Beispiel Besorgnis bei Angst.",
         "Lebensbild" to "Wie sich das Leben auf dieser Stufe anfühlt.",
-        "Selbsteinschätzung" to "Die Einordnung beruht nur auf deinen Antworten und ist ein Momentbild. Sie ist keine Diagnose.",
+        "Selbsteinschätzung" to "Die Einordnung beruht nur auf deinen Antworten und ist ein Momentbild.",
         "Hz / Frequenz" to "Manche Bilder ordnen den Stufen Hertz-Werte zu. Das ist eine bildliche Darstellung, keine physikalische Messung. Die App verwendet keine Hertz-Angaben."
     )
 
