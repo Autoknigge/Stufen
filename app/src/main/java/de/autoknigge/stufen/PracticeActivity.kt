@@ -10,9 +10,9 @@ class PracticeActivity : BaseActivity() {
         val list = if (id != null) Data.practices.filter { it.id == id } else Data.practices
         if (id == null) {
             content.addView(text("Kurze Übungen für verschiedene Stufen. Tippe auf eine Kachel oder lies unten alle Übungen.", 15f, TEXT))
-            fun open(i: String) = { startActivity(android.content.Intent(this, PracticeActivity::class.java).putExtra("id", i)); Unit }
-            content.addView(row(imageTile(R.drawable.img_atmung, "Atmung", "2–5 Minuten", open("atmen")), imageTile(R.drawable.img_erdung, "Erdung", "3–5 Minuten", open("erden"))))
-            content.addView(row(imageTile(R.drawable.img_sorgen, "Sorgen sortieren", "5–10 Minuten", open("sorgen_teilen")), imageTile(R.drawable.img_dankbarkeit, "Dankbarkeit", "3–5 Minuten", open("dankbarkeit"))))
+            fun go(i: String) = { startActivity(android.content.Intent(this, PracticeActivity::class.java).putExtra("id", i)); Unit }
+            content.addView(row(imageTile(R.drawable.img_atmung, "Atmung", "2–5 Minuten", go("atmen")), imageTile(R.drawable.img_erdung, "Erdung", "3–5 Minuten", go("erden"))))
+            content.addView(row(imageTile(R.drawable.img_sorgen, "Sorgen sortieren", "5–10 Minuten", go("sorgen_teilen")), imageTile(R.drawable.img_dankbarkeit, "Dankbarkeit", "3–5 Minuten", go("dankbarkeit"))))
             content.addView(text("Alle Übungen", 17f, GOLD, true, 16))
         }
         list.forEach { p ->
