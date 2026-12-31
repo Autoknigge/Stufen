@@ -25,7 +25,7 @@ class MainActivity : BaseActivity() {
             contentDescription = "Stufen der Selbstreflexion"
         }, android.widget.FrameLayout.LayoutParams(-1, -2))
         logo.addView(TextView(this).apply {
-            text = v.split(".").take(2).joinToString("."); textSize = 12f; setTextColor(GOLD)
+            text = (v ?: "").split(".").take(2).joinToString("."); textSize = 12f; setTextColor(GOLD)
             layoutParams = android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { leftMargin = dp(22); bottomMargin = dp(12) }
         })
         content.addView(logo)
