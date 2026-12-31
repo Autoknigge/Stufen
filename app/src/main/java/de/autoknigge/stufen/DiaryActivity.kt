@@ -65,7 +65,13 @@ class DiaryActivity : BaseActivity() {
                 .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(5)
             content.addView(card(
                 text("Auswertung", 15f, GOLD, true, 0),
-                text("Überleben (unter 200): $under Einträge\nGestalten (ab 200): $over Einträge", 15f, TEXT, top = 6),
+                text("Durchschnitt: " + Data.nearest(all.sumOf { it.v } / all.size).name + " (${all.sumOf { it.v } / all.size})", 15f, TEXT, top = 6),
+                text("Unter 200 (Überleben): $under Einträge\nAb 200 (Wandel und Gestalten): $over Einträge", 15f, TEXT, top = 4),
+                text(run {
+                    val now = System.currentTimeMillis(); val d7 = 7L * 24 * 3600 * 1000
+                    val a = all.filter { it.t > now - d7 }; val b = all.filter { it.t <= now - d7 && it.t > now - 2 * d7 }
+                    if (a.isNotEmpty() && b.isNotEmpty()) "Letzte 7 Tage: Ø ${a.sumOf { it.v } / a.size}, davor: Ø ${b.sumOf { it.v } / b.size}. Schwankungen sind normal, auch das Erkennen schwieriger Gefühle ist ein Fortschritt." else "Schwankungen sind normal. Auch das Erkennen schwieriger Gefühle ist ein Fortschritt."
+                }, 13.5f, DIM, top = 6),
                 text(if (tags.isEmpty()) "Tipp: Schreibe in Notizen Schlagworte mit #, zum Beispiel #arbeit, #schlaf." else "Häufige Schlagworte: " + tags.joinToString("  ") { "${it.key} (${it.value})" }, 13.5f, DIM, top = 8)
             ))
             val week = all.filter { it.t > System.currentTimeMillis() - 7L * 24 * 3600 * 1000 }

@@ -31,15 +31,13 @@ class MainActivity : BaseActivity() {
         content.addView(logo)
         content.addView(text("Verstehe, wo du gerade stehst, und finde konkrete nächste Schritte.", 16f, TEXT, top = 8).apply { gravity = Gravity.CENTER })
 
-        val t1 = tile("🧭", "Wo stehe ich?", "8 Fragen", R.drawable.bg_tile_gruen) { startActivity(Intent(this, CheckActivity::class.java)) }
-        val t2 = tile("🪜", "Die Stufen", "Skala von 20 bis 700", R.drawable.bg_tile_ocker) { startActivity(Intent(this, ScaleActivity::class.java)) }
-        val t3 = tile("🌿", "Übungen", "Kurz und konkret", R.drawable.bg_tile_braun) { startActivity(Intent(this, PracticeActivity::class.java)) }
-        val t4 = tile("📓", "Tagebuch", "Dein Verlauf", R.drawable.bg_tile_gruen) { startActivity(Intent(this, DiaryActivity::class.java)) }
-        content.addView(row(t1, t2)); content.addView(row(t3, t4))
-        content.addView(button("🌬 Raum-Check (1–2 Min.)", R.drawable.bg_tile_gruen) { startActivity(Intent(this, RaumActivity::class.java)) }.apply { setTextColor(TEXT) })
-        content.addView(button("〰 Schwingung anheben", R.drawable.bg_tile_gruen) { startActivity(Intent(this, SchwingungActivity::class.java)) }.apply { setTextColor(TEXT) })
-        content.addView(button("🔷 Mein Enneagramm-Typ" + (Types.get(this)?.let { " (${it.n})" } ?: ""), R.drawable.bg_tile_ocker) { startActivity(Intent(this, TypeActivity::class.java)) })
-        content.addView(button("⚙ Einstellungen & Glossar", R.drawable.bg_tile_braun) { startActivity(Intent(this, SettingsActivity::class.java)) }.apply { setTextColor(TEXT) })
+        val t1 = tile("🧭", "Standort", "Wo stehe ich?", R.drawable.bg_tile_gruen) { startActivity(Intent(this, CheckActivity::class.java)) }
+        val t2 = tile("🪜", "Die 17 Stufen", "Von Scham bis Frieden", R.drawable.bg_tile_ocker) { startActivity(Intent(this, ScaleActivity::class.java)) }
+        val t3 = tile("🌿", "Praxis", "Übungen, Raum-Check", R.drawable.bg_tile_braun) { startActivity(Intent(this, PraxisActivity::class.java)) }
+        val t4 = tile("🔷", "Selbsterkenntnis", "Ego-Check, Enneagramm", R.drawable.bg_tile_gruen) { startActivity(Intent(this, SelbstActivity::class.java)) }
+        val t5 = tile("📓", "Tagebuch", "Verlauf, Wochen-Spiegel", R.drawable.bg_tile_ocker) { startActivity(Intent(this, DiaryActivity::class.java)) }
+        val t6 = tile("⚙", "Einstellungen", "Glossar, Sicherung", R.drawable.bg_tile_braun) { startActivity(Intent(this, SettingsActivity::class.java)) }
+        content.addView(row(t1, t2)); content.addView(row(t3, t4)); content.addView(row(t5, t6))
 
         val day = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
         content.addView(card(

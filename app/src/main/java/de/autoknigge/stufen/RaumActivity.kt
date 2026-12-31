@@ -16,8 +16,11 @@ class RaumActivity : BaseActivity() {
 
     override fun onDestroy() { timer?.cancel(); super.onDestroy() }
 
+    private fun dots(n: Int) = text((1..4).joinToString("  ") { if (it <= n) "●" else "○" }, 16f, GOLD, top = 0).apply { gravity = android.view.Gravity.CENTER }
+
     private fun step1() {
         content.removeAllViews()
+        content.addView(dots(1))
         content.addView(text("Schritt 1 von 3: Entkoppeln", 13f, DIM, top = 0))
         content.addView(text("Benenne es als Ereignis", 20f, GOLD, true, 6))
         content.addView(text("Nicht „Ich bin wütend“, sondern „Da ist gerade Ärger.“ Du bist mehr als das, was gerade durch dich zieht. Was ist da?", 15.5f, TEXT))
@@ -31,6 +34,7 @@ class RaumActivity : BaseActivity() {
 
     private fun step2() {
         content.removeAllViews()
+        content.addView(dots(2))
         content.addView(text("Schritt 2 von 3: Ankern", 13f, DIM, top = 0))
         content.addView(text("Vom Kopf in den Körper", 20f, GOLD, true, 6))
         content.addView(text("• Spüre deine Füße auf dem Boden.\n• Spüre deine Hände von innen.\n• Achte auf Brust, Kiefer und Bauch: Wo ist es eng?\n• Atme länger aus als ein.", 16f, TEXT))
@@ -46,6 +50,7 @@ class RaumActivity : BaseActivity() {
 
     private fun step3() {
         content.removeAllViews()
+        content.addView(dots(3))
         content.addView(text("Schritt 3 von 3: Raum geben", 13f, DIM, top = 0))
         content.addView(text("Lass das Gefühl da sein", 20f, GOLD, true, 6))
         content.addView(text(
@@ -56,6 +61,7 @@ class RaumActivity : BaseActivity() {
 
     private fun step4() {
         content.removeAllViews()
+        content.addView(dots(4))
         content.addView(text("Nach-Check", 20f, GOLD, true, 4))
         content.addView(text("Hat sich der Raum um das Gefühl verändert?", 17f, TEXT, top = 10))
         val v = intent.getIntExtra("v", -1)

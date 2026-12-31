@@ -7,7 +7,7 @@ class ScaleActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         page("Die Stufen")
-        content.addView(text("Von unten nach oben: vom Überleben zum Gestalten. Tippe auf eine Stufe.", 15f, TEXT))
+        content.addView(text("Von unten nach oben: von Überleben über Wandel zu Gestalten. Tippe auf eine Stufe.", 15f, TEXT))
         val typ = Types.get(this)
         val lens = intent.getBooleanExtra("lens", false) && typ != null
         if (typ != null) {
@@ -20,7 +20,7 @@ class ScaleActivity : BaseActivity() {
             if (l.v == 175) {
                 content.addView(text("Schwelle bei 200 (Mut)", 14f, GOLD, true, 14).apply { gravity = android.view.Gravity.CENTER })
                 content.addView(android.view.View(this).apply { setBackgroundColor(GOLD); layoutParams = android.widget.LinearLayout.LayoutParams(-1, dp(3)).apply { topMargin = dp(4) } })
-                content.addView(text("Darüber trägt dich deine Energie (Gestalten). Darunter kostet vieles viel Kraft und bringt wenig (Überleben). Das ist keine Wertung: Auch dort schützt du dich.", 13f, DIM, top = 6).apply { gravity = android.view.Gravity.CENTER })
+                content.addView(text("Darüber trägt dich deine Energie (Wandel und Gestalten). Darunter kostet vieles viel Kraft und bringt wenig (Überleben). Das ist keine Wertung: Auch dort schützt du dich.", 13f, DIM, top = 6).apply { gravity = android.view.Gravity.CENTER })
                 content.addView(android.view.View(this).apply { setBackgroundColor(GOLD); layoutParams = android.widget.LinearLayout.LayoutParams(-1, dp(3)).apply { topMargin = dp(6); bottomMargin = dp(2) } })
             }
             val tag = if (!lens) "" else buildString { if (l.v in typ!!.stress) append("  ⚠"); if (l.v in typ.fake) append("  🎭"); if (l.v in typ.window) append("  🌱") }

@@ -95,8 +95,10 @@ object Types {
     fun set(c: Context, n: Int) = c.getSharedPreferences("stufen", Context.MODE_PRIVATE).edit().putInt("typ", n).apply()
 
     val egoCheck = listOf(
-        "Ist das echte Ruhe, oder weiche ich gerade einem Konflikt aus?",
-        "Fühle ich mich überlegen, weil ich „weiter“ bin als andere?",
-        "Kann ich auch Ärger oder Trauer zulassen, ohne sie wegzureden?"
+        "Kannst du auch dann innerlich ruhig bleiben, wenn dir jemand widerspricht?",
+        "Kannst du einen Fehler eingestehen, ohne dich zu rechtfertigen?",
+        "Kannst du anderen ihren eigenen Entwicklungsweg zugestehen?",
+        "Ist deine innere Ruhe auch unter Belastung vorhanden?",
+        "Ist das echte Ruhe, oder weiche ich einem Konflikt aus?"
     )
 }

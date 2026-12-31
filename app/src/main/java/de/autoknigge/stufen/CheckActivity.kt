@@ -49,7 +49,7 @@ class CheckActivity : BaseActivity() {
         content.addView(text("Frage ${q + 1} von ${Data.questions.size}", 13f, DIM, top = 0))
         content.addView(text(qu.text, 20f, GOLD, true, 6))
         content.addView(text("Wähle, was heute am ehesten stimmt.", 14f, DIM))
-        qu.options.forEachIndexed { i, o ->
+        qu.options.withIndex().toList().shuffled(java.util.Random(q * 31L + 7)).forEach { (i, o) ->
             content.addView(button(o.first, if (answers[q] == i) R.drawable.bg_btn_gold else R.drawable.bg_tile_gruen) {
                 answers[q] = i
                 if (q + 1 < Data.questions.size) { q++; showQuestion() } else showResult(Data.questions.indices.map { Data.questions[it].options[answers[it]].second }.let { it.sum() / it.size })
@@ -69,7 +69,7 @@ class CheckActivity : BaseActivity() {
             text(l.feel, 16f, TEXT, top = 10),
             accent = l.color
         ))
-        content.addView(text("Das ist keine Messung, sondern ein Momentbild. Morgen kann es anders sein.", 13.5f, DIM))
+        content.addView(text("Dein Ergebnis beschreibt deine momentane Selbstwahrnehmung, nicht deine Persönlichkeit und nicht deinen dauerhaften Entwicklungsstand. Morgen kann es anders sein.", 13.5f, DIM))
         content.addView(card(
             text("Deine nächsten Schritte" + (n?.let { " Richtung ${it.name}" } ?: ""), 16f, GOLD, true, 0),
             *l.steps.mapIndexed { i, s -> text("${i + 1}. $s", 16f, TEXT, top = 10) }.toTypedArray()

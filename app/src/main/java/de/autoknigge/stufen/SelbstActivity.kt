@@ -1,0 +1,24 @@
+package de.autoknigge.stufen
+
+import android.content.Intent
+import android.os.Bundle
+
+class SelbstActivity : BaseActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        page("Selbsterkenntnis")
+        content.addView(text("Hier schaust du genauer hin: Was hält mich fest, und wie echt sind meine guten Tage?", 15f, TEXT))
+        val typ = Types.get(this)
+        content.addView(card(text("🔷 Enneagramm (optional)", 18f, GOLD, true, 0),
+            text(if (typ != null) "Dein Typ: ${typ.n} – ${typ.name}" else "Noch kein Typ gewählt. Du kannst ihn auch offen lassen.", 14.5f, TEXT, top = 4),
+            button("Mein Typ", R.drawable.bg_tile_ocker) { startActivity(Intent(this, TypeActivity::class.java)) }))
+        content.addView(card(text("🔍 Ego-Check", 18f, GOLD, true, 0),
+            text("Gegenfragen, damit ein hoher Wert nicht nur schön aussieht:", 14.5f, TEXT, top = 4),
+            *Types.egoCheck.map { text("• $it", 14.5f, TEXT, top = 6) }.toTypedArray(),
+            text("Zum Ego-Check kommst du auch automatisch ab Stufe 350 im Ergebnis.", 12.5f, DIM, top = 8)))
+        content.addView(card(text("⚡ Auslöser", 18f, GOLD, true, 0),
+            text("Beim Einordnen kannst du Kritik, Kontrolle, Ablehnung oder Überlastung antippen. Im Tagebuch siehst du dann deine Muster.", 14.5f, TEXT, top = 4),
+            button("Jetzt einordnen", R.drawable.bg_tile_gruen) { startActivity(Intent(this, CheckActivity::class.java)) }))
+        hintBox()
+    }
+}
