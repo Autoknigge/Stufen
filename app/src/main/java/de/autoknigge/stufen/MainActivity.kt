@@ -17,10 +17,19 @@ class MainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        page("Stufen des Bewusstseins", startAd = true, autoStart = false)
+        page("", startAd = true, autoStart = false)
         val v = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "" }
-        content.addView(text("Version $v", 11f, DIM, top = 0).apply { gravity = Gravity.CENTER })
-        content.addView(text("Verstehe, wo du gerade stehst, und finde konkrete nächste Schritte.", 16f, TEXT, top = 4).apply { gravity = Gravity.CENTER })
+        val logo = android.widget.FrameLayout(this)
+        logo.addView(android.widget.ImageView(this).apply {
+            setImageResource(R.drawable.header_logo); adjustViewBounds = true
+            contentDescription = "Stufen der Selbstreflexion"
+        }, android.widget.FrameLayout.LayoutParams(-1, -2))
+        logo.addView(TextView(this).apply {
+            text = v.split(".").take(2).joinToString("."); textSize = 12f; setTextColor(GOLD)
+            layoutParams = android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { leftMargin = dp(22); bottomMargin = dp(12) }
+        })
+        content.addView(logo)
+        content.addView(text("Verstehe, wo du gerade stehst, und finde konkrete nächste Schritte.", 16f, TEXT, top = 8).apply { gravity = Gravity.CENTER })
 
         val t1 = tile("🧭", "Wo stehe ich?", "8 Fragen", R.drawable.bg_tile_gruen) { startActivity(Intent(this, CheckActivity::class.java)) }
         val t2 = tile("🪜", "Die Stufen", "Skala von 20 bis 700", R.drawable.bg_tile_ocker) { startActivity(Intent(this, ScaleActivity::class.java)) }

@@ -39,7 +39,7 @@ open class BaseActivity : AppCompatActivity() {
             text = title; setTextColor(GOLD); textSize = 21f; setTypeface(typeface, Typeface.BOLD)
             gravity = Gravity.CENTER; setPadding(dp(14), dp(12), dp(14), dp(8))
         }
-        root.addView(head)
+        if (title.isNotEmpty()) root.addView(head)
         val scroll = ScrollView(this)
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(4), dp(14), dp(14)) }
         scroll.addView(content)
