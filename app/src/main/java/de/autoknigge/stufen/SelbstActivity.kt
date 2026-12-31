@@ -11,6 +11,7 @@ class SelbstActivity : BaseActivity() {
         content.addView(text("Hier schaust du genauer hin: Was hält mich fest, und wie echt sind meine guten Tage?", 15f, TEXT))
         listOf(
             Triple("👁 Das Bewusstsein hinter dem Erleben", "Beobachterposition: Gedanken, Gefühle und Körper wahrnehmen, ohne ihnen ausgeliefert zu sein.", BeobachterActivity::class.java),
+            Triple("🌊 Tiefe Gefühlsarbeit", "Gefühle annehmen und sehen, was darunter liegt: Tiefen-Leiter, geführte Übung, Begleitung zu zweit.", TiefeActivity::class.java),
             Triple("🧬 Wie entwickelt sich Bewusstsein?", "Horizontale und vertikale Entwicklung und die Landkarte dieser App.", EntwicklungActivity::class.java),
             Triple("💧 Was liegt unter meinem Gefühl?", "Geführte Reise in sechs Fragen: vom Auslöser bis zum bewussten Handeln.", GefuehlActivity::class.java),
             Triple("☁ Gedanken-Distanz", "Gedanken beobachten, statt mit ihnen zu verschmelzen.", GedankeActivity::class.java),
