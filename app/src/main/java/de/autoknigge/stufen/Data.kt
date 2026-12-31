@@ -179,6 +179,23 @@ object Data {
         "Hz / Frequenz" to "Manche Bilder ordnen den Stufen Hertz-Werte zu. Das ist eine bildliche Darstellung, keine physikalische Messung. Die App verwendet keine Hertz-Angaben."
     )
 
+
+    class Moment(val title: String, val body: String, val task: String, val evening: String)
+    val moments = listOf(
+        Moment("Heute nicht sofort reagieren", "Beobachte den Moment zwischen Reiz und Reaktion. Wenn dich heute etwas ärgert, halte einen Augenblick inne und nimm wahr, was in dir geschieht.", "Nimm dir bei einer emotionalen Reaktion drei bewusste Atemzüge Zeit.", "Was hat sich verändert, weil ich nicht sofort reagiert habe?"),
+        Moment("Zuhören, ohne zu urteilen", "Zuhören ist ein Geschenk. Heute darfst du verstehen, bevor du antwortest.", "Höre heute einem Menschen fünf Minuten zu, ohne zu unterbrechen oder zu bewerten.", "Was habe ich gehört, das ich sonst überhört hätte?"),
+        Moment("Der Körper weiß es früher", "Gefühle zeigen sich oft zuerst im Körper: in Brust, Bauch, Kiefer oder Schultern.", "Schaue dreimal am Tag kurz in deinen Körper: Wo ist es eng, wo weit?", "Wo hat mein Körper heute früh etwas gezeigt?"),
+        Moment("Ein Gedanke ist keine Tatsache", "Ein Gedanke kommt und geht. Du musst ihm nicht glauben und nicht folgen.", "Sage bei einem belastenden Gedanken: „Ich bemerke, dass ich denke …“.", "Welcher Gedanke hat mich heute am meisten beschäftigt?"),
+        Moment("Fehler sind Hinweise", "Ein Fehler sagt nichts über deinen Wert. Er zeigt, was du lernen kannst.", "Gib heute einen kleinen Fehler offen zu, ohne dich zu rechtfertigen.", "Was habe ich aus einem Fehler gelernt?"),
+        Moment("Grenzen sind Fürsorge", "Ein klares Nein schützt dich und macht ein echtes Ja erst möglich.", "Setze heute eine kleine Grenze freundlich und klar.", "Wie hat es sich angefühlt, bei mir zu bleiben?"),
+        Moment("Neugier statt Urteil", "Hinter einem Verhalten steckt meist ein Bedürfnis. Frag dich: Was braucht dieser Mensch?", "Wenn dich heute jemand nervt, frage dich: Was könnte er gerade brauchen?", "Was habe ich über einen anderen Menschen neu gesehen?"),
+        Moment("Ich muss nicht alles wissen", "Du darfst unsicher sein. Nicht-Wissen ist der Anfang von Lernen.", "Sage heute einmal: „Das weiß ich nicht.“ oder „Da bin ich unsicher.“", "Wo hat mir das Nicht-Wissen geholfen?"),
+        Moment("Etwas Gutes geschehen lassen", "Nicht jeder Moment muss verbessert werden. Manchmal genügt es, ihn zu bemerken.", "Nimm dir heute einen schönen Moment bewusst Zeit, ohne ihn zu teilen oder festzuhalten.", "Welcher Moment war heute still schön?"),
+        Moment("Ein freundlicher Satz an dich", "Wie du mit dir sprichst, prägt, wie du dich fühlst.", "Ersetze heute einmal einen strengen inneren Satz durch einen freundlichen.", "Welcher freundliche Satz hat mir gut getan?"),
+        Moment("Mein kleiner Beitrag", "Du musst die Welt nicht retten. Ein freundliches Wort kann reichen.", "Tu heute etwas Kleines, das für einen anderen Menschen den Tag leichter macht.", "Was ist durch mein Dasein heute ein wenig besser geworden?"),
+        Moment("Spannung bemerken", "Verspannung ist oft Gedanken-Stau. Ein bewusster Atemzug löst manches.", "Lass beim Ausatmen die Schultern fallen. Wiederhole das fünfmal.", "Wann hat mir heute eine Pause gutgetan?")
+    )
+
     fun nearest(v: Int): Level = levels.minByOrNull { Math.abs(it.v - v) }!!
     fun byValue(v: Int): Level = levels.firstOrNull { it.v == v } ?: nearest(v)
     fun next(l: Level): Level? = levels.getOrNull(levels.indexOf(l) + 1)

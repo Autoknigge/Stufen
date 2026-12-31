@@ -40,9 +40,15 @@ class MainActivity : BaseActivity() {
         content.addView(row(t1, t2)); content.addView(row(t3, t4)); content.addView(row(t5, t6))
 
         val day = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
+        val m = Data.moments[day % Data.moments.size]
+        val evening = text("🌙 " + m.evening, 15f, GOLD, top = 8).apply { visibility = android.view.View.GONE }
         content.addView(card(
-            text("💡 Tipp für heute", 15f, GOLD, true, 0),
-            text(Data.tips[day % Data.tips.size], 17f, TEXT, top = 6)
+            text("🌅 Bewusstheitsmoment heute", 15f, GOLD, true, 0),
+            text(m.title, 19f, TEXT, true, 6),
+            text(m.body, 15f, TEXT, top = 6),
+            text("Deine Aufgabe: " + m.task, 15f, GOLD, true, 10),
+            text("Abendfrage anzeigen", 14f, GOLD, top = 10).apply { Ui.underline(this); setPadding(0, dp(8), dp(8), dp(8)); setOnClickListener { evening.visibility = android.view.View.VISIBLE; visibility = android.view.View.GONE } },
+            evening
         ))
 
         val last = Diary.all(this).lastOrNull()

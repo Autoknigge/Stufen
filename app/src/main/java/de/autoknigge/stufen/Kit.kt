@@ -159,6 +159,14 @@ open class BaseActivity : AppCompatActivity() {
         setOnClickListener { onClick() }
     }
 
+    fun input(hint: String, lines: Int = 3): android.widget.EditText = android.widget.EditText(this).apply {
+        this.hint = hint; minLines = lines; gravity = Gravity.TOP or Gravity.START; textSize = 16f
+        setTextColor(TEXT); setHintTextColor(DIM); setBackgroundResource(R.drawable.bg_chip)
+        setPadding(dp(14), dp(12), dp(14), dp(12))
+        inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) }
+    }
+
     fun hintBox() { content.addView(text(Data.HINT, 12.5f, DIM, top = 14)) }
 }
 

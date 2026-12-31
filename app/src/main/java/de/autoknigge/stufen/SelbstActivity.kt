@@ -9,6 +9,12 @@ class SelbstActivity : BaseActivity() {
         page("Selbsterkenntnis")
         content.addView(image(R.drawable.img_schatten, 150))
         content.addView(text("Hier schaust du genauer hin: Was hält mich fest, und wie echt sind meine guten Tage?", 15f, TEXT))
+        listOf(
+            Triple("💧 Was liegt unter meinem Gefühl?", "Geführte Reise in sechs Fragen: vom Auslöser bis zum bewussten Handeln.", GefuehlActivity::class.java),
+            Triple("☁ Gedanken-Distanz", "Gedanken beobachten, statt mit ihnen zu verschmelzen.", GedankeActivity::class.java),
+            Triple("🪞 Der Spiegel", "Wenn mich jemand ärgert: Was könnte ich über mich lernen?", SpiegelActivity::class.java),
+            Triple("🌱 Über diese App", "Leitgedanke und die drei Ebenen: Wissen, Erfahrung, Denkmodell.", UeberActivity::class.java)
+        ).forEach { (t, d, c) -> content.addView(card(text(t, 17f, GOLD, true, 0), text(d, 14.5f, TEXT, top = 4), button("Öffnen", R.drawable.bg_tile_gruen) { startActivity(Intent(this, c)) }.apply { setTextColor(TEXT) })) }
         val typ = Types.get(this)
         content.addView(card(text("🔷 Enneagramm (optional)", 18f, GOLD, true, 0),
             text(if (typ != null) "Dein Typ: ${typ.n} – ${typ.name}" else "Noch kein Typ gewählt. Du kannst ihn auch offen lassen.", 14.5f, TEXT, top = 4),
