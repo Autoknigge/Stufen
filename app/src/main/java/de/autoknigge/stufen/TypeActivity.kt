@@ -28,6 +28,6 @@ class TypeActivity : BaseActivity() {
                 text("Wachstumsfenster: " + cur.window.joinToString(", ") { Data.byValue(it).name }, 14f, DIM, top = 4)
             ))
         }
-        content.addView(text("Das Enneagramm ist ein Reflexionsmodell, keine Diagnose. Die Wege sind Einladungen, kein Pflichtprogramm. Dein Typ bleibt auf diesem Handy.", 12.5f, DIM, top = 14))
+        content.addView(text("Die Wege sind Einladungen, kein Pflichtprogramm. Dein Typ bleibt auf diesem Handy.", 12.5f, DIM, top = 14))
     }
 }

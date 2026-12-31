@@ -153,7 +153,7 @@ class TiefeActivity : BaseActivity() {
         inHub = false; reset()
         content.addView(text("Zurück ins Hier", 24f, GOLD, true, 0).apply { gravity = Gravity.CENTER })
         content.addView(card(text("• Öffne die Augen und sieh dich im Raum um.\n• Nenne fünf Dinge, die du siehst.\n• Spüre deine Füße am Boden.\n• Atme dreimal länger aus als ein.\n• Trinke einen Schluck Wasser.", 17f, TEXT, top = 0)))
-        content.addView(text("Es ist in Ordnung, hier aufzuhören. Wenn es dir länger schlecht geht, sprich mit einem Arzt oder der Telefonseelsorge: 0800 111 0 111.", 13.5f, DIM, top = 8))
+        content.addView(text("Es ist in Ordnung, hier aufzuhören.", 13.5f, DIM, top = 8))
         content.addView(button("Beenden") { finish() })
         content.addView(button("Zur Übersicht", R.drawable.bg_tile_ocker) { hub() })
     }

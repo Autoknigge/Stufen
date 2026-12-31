@@ -120,7 +120,6 @@ class CheckActivity : BaseActivity() {
             AdManager.showInter(this) { finish() }
         })
         content.addView(button("Noch einmal", R.drawable.bg_tile_braun) { showStart() }.apply { setTextColor(TEXT) })
-        if (avg <= 60) content.addView(text("Wenn es dir länger schlecht geht: Sprich bitte mit einem Arzt oder anderen Menschen. Die Telefonseelsorge ist kostenlos und rund um die Uhr erreichbar: 0800 111 0 111.", 14f, TEXT, top = 16))
         hintBox()
     }
 }

@@ -64,6 +64,5 @@ class GefuehlActivity : BaseActivity() {
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), "Teilen"))
         })
         content.addView(button("Fertig") { finish() })
-        content.addView(text("Wenn ein Gefühl dich dauerhaft überwältigt, hol dir bitte Unterstützung von einem Arzt oder einer Therapeutin. Die Telefonseelsorge: 0800 111 0 111.", 13f, DIM, top = 14))
     }
 }
