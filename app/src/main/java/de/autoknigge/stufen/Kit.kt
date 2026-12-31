@@ -278,6 +278,25 @@ class Voice(ctx: Context) {
         }
     }
 
-    fun stop() { tts?.stop() }
-    fun shutdown() { tts?.stop(); tts?.shutdown(); tts = null }
+    private var mp: android.media.MediaPlayer? = null
+    private val h = android.os.Handler(android.os.Looper.getMainLooper())
+    private var gen = 0
+
+    /** Spielt aufgenommene Saetze nacheinander ab (mit Pause dazwischen). */
+    fun playClips(ctx: Context, ids: List<Int>, gap: Long = 2500) {
+        if (!on) return
+        stop()
+        val g = ++gen
+        fun next(i: Int) {
+            if (g != gen || i >= ids.size) return
+            val m = android.media.MediaPlayer.create(ctx, ids[i]) ?: return
+            mp = m
+            m.setOnCompletionListener { it.release(); if (mp === it) mp = null; h.postDelayed({ next(i + 1) }, gap) }
+            m.start()
+        }
+        next(0)
+    }
+
+    fun stop() { gen++; h.removeCallbacksAndMessages(null); try { mp?.release() } catch (_: Exception) {}; mp = null; tts?.stop() }
+    fun shutdown() { stop(); tts?.shutdown(); tts = null }
 }
