@@ -1,0 +1,143 @@
+package de.autoknigge.stufen
+
+import android.app.Activity
+import android.content.Context
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import org.json.JSONArray
+import org.json.JSONObject
+
+const val GOLD = 0xFFD4AF37.toInt()
+const val TEXT = 0xFFF8E7A4.toInt()
+const val DIM = 0xFFCFC38E.toInt()
+const val INK = 0xFF1B3A2B.toInt()
+const val PANEL = 0xFF243A2C.toInt()
+
+fun Context.dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+/** Grundgerüst: Titel, scrollbarer Inhalt, Banner am Fuß. */
+open class BaseActivity : AppCompatActivity() {
+    lateinit var content: LinearLayout
+    lateinit var ads: AdManager
+    lateinit var adLink: TextView
+    lateinit var rootView: LinearLayout
+
+    fun page(title: String, startAd: Boolean = false, autoStart: Boolean = true) {
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundResource(R.drawable.bg_screen) }
+        rootView = root
+        val head = TextView(this).apply {
+            text = title; setTextColor(GOLD); textSize = 21f; setTypeface(typeface, Typeface.BOLD)
+            gravity = Gravity.CENTER; setPadding(dp(14), dp(12), dp(14), dp(8))
+        }
+        root.addView(head)
+        val scroll = ScrollView(this)
+        content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(4), dp(14), dp(14)) }
+        scroll.addView(content)
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+        val adBox = FrameLayout(this).apply { setBackgroundResource(R.drawable.bg_ad); minimumHeight = dp(60) }
+        root.addView(adBox, LinearLayout.LayoutParams(-1, -2))
+        adLink = TextView(this)
+        setContentView(root)
+        Ui.insets(root)
+        ads = AdManager(this, adBox, adLink, startAd)
+        if (autoStart) ads.start()
+    }
+
+    override fun onResume() { super.onResume(); if (::ads.isInitialized) ads.resume() }
+    override fun onPause() { if (::ads.isInitialized) ads.pause(); super.onPause() }
+    override fun onDestroy() { if (::ads.isInitialized) ads.destroy(); super.onDestroy() }
+
+    fun text(s: String, size: Float = 16f, color: Int = TEXT, bold: Boolean = false, top: Int = 8): TextView =
+        TextView(this).apply {
+            text = s; textSize = size; setTextColor(color)
+            if (bold) setTypeface(typeface, Typeface.BOLD)
+            setLineSpacing(0f, 1.1f)
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(top) }
+        }
+
+    fun card(vararg views: View, accent: Int = 0): LinearLayout =
+        LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.bg_card)
+            setPadding(dp(16), dp(12), dp(18), dp(16))
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) }
+            if (accent != 0) {
+                val bar = View(this@BaseActivity).apply { setBackgroundColor(accent); layoutParams = LinearLayout.LayoutParams(-1, dp(5)).apply { bottomMargin = dp(4) } }
+                addView(bar)
+            }
+            views.forEach { addView(it) }
+        }
+
+    fun button(label: String, tile: Int = R.drawable.bg_btn_gold, onClick: () -> Unit): TextView =
+        TextView(this).apply {
+            text = label; textSize = 18f; setTypeface(typeface, Typeface.BOLD); setTextColor(INK)
+            gravity = Gravity.CENTER; setBackgroundResource(tile)
+            minHeight = dp(56); setPadding(dp(16), dp(6), dp(16), dp(12))
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) }
+            setOnClickListener { onClick() }
+        }
+
+    fun tile(emoji: String, label: String, sub: String, bg: Int, onClick: () -> Unit): LinearLayout =
+        LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; setBackgroundResource(bg)
+            setPadding(dp(8), dp(12), dp(12), dp(18)); minimumHeight = dp(130)
+            addView(TextView(context).apply { text = emoji; textSize = 34f; gravity = Gravity.CENTER })
+            addView(TextView(context).apply { text = label; textSize = 17f; setTypeface(typeface, Typeface.BOLD); setTextColor(0xFFF8E7A4.toInt()); gravity = Gravity.CENTER })
+            addView(TextView(context).apply { text = sub; textSize = 12.5f; setTextColor(0xFFCFC38E.toInt()); gravity = Gravity.CENTER })
+            setOnClickListener { onClick() }
+        }
+
+    fun row(a: View, b: View): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) }
+        addView(a, LinearLayout.LayoutParams(0, -2, 1f)); addView(b, LinearLayout.LayoutParams(0, -2, 1f))
+    }
+
+    fun levelChip(l: Level, onClick: () -> Unit): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+        background = GradientDrawable().apply { setColor(l.color); cornerRadius = dp(16).toFloat(); setStroke(dp(2), 0xFFC9A648.toInt()) }
+        setPadding(dp(14), dp(12), dp(14), dp(12))
+        layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) }
+        addView(TextView(context).apply { text = "${l.v}"; textSize = 15f; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD); minWidth = dp(46) })
+        addView(TextView(context).apply { text = l.name; textSize = 18f; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD) }, LinearLayout.LayoutParams(0, -2, 1f))
+        addView(TextView(context).apply { text = "›"; textSize = 22f; setTextColor(Color.WHITE) })
+        setOnClickListener { onClick() }
+    }
+
+    fun hintBox() { content.addView(text(Data.HINT, 12.5f, DIM, top = 14)) }
+}
+
+/** Tagebuch: Einträge als JSON in den privaten App-Einstellungen. */
+object Diary {
+    class Entry(val t: Long, val v: Int, val note: String)
+    private const val P = "stufen"
+    private const val K = "diary"
+
+    fun all(c: Context): List<Entry> {
+        val s = c.getSharedPreferences(P, Context.MODE_PRIVATE).getString(K, "[]") ?: "[]"
+        val a = JSONArray(s)
+        return (0 until a.length()).map { val o = a.getJSONObject(it); Entry(o.getLong("t"), o.getInt("v"), o.optString("n")) }
+    }
+
+    fun add(c: Context, v: Int, note: String) {
+        val list = all(c).toMutableList(); list.add(Entry(System.currentTimeMillis(), v, note))
+        save(c, list)
+    }
+
+    fun remove(c: Context, t: Long) = save(c, all(c).filter { it.t != t })
+
+    private fun save(c: Context, list: List<Entry>) {
+        val a = JSONArray(); list.forEach { a.put(JSONObject().put("t", it.t).put("v", it.v).put("n", it.note)) }
+        c.getSharedPreferences(P, Context.MODE_PRIVATE).edit().putString(K, a.toString()).apply()
+    }
+}

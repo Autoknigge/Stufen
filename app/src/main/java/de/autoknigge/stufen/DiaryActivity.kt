@@ -1,0 +1,89 @@
+package de.autoknigge.stufen
+
+import android.app.AlertDialog
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.os.Bundle
+import android.view.View
+import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.Spinner
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class ChartView(c: Context, private val data: List<Diary.Entry>) : View(c) {
+    private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = GOLD; strokeWidth = 4f * c.resources.displayMetrics.density; style = Paint.Style.STROKE }
+    private val dot = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val grid = Paint().apply { color = 0x33F8E7A4; strokeWidth = 1f }
+    private val txt = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = DIM; textSize = 11f * c.resources.displayMetrics.density }
+    override fun onDraw(cv: Canvas) {
+        val w = width.toFloat(); val h = height.toFloat(); val padL = 44f * resources.displayMetrics.density; val pad = 12f
+        val max = 700f
+        listOf(0, 200, 400, 600).forEach { v ->
+            val y = h - pad - (h - 2 * pad) * v / max
+            cv.drawLine(padL, y, w - pad, y, grid); cv.drawText("$v", 4f, y + txt.textSize / 3, txt)
+        }
+        if (data.isEmpty()) return
+        val pts = data.takeLast(30)
+        val step = if (pts.size > 1) (w - padL - pad) / (pts.size - 1) else 0f
+        val path = Path()
+        pts.forEachIndexed { i, e ->
+            val x = if (pts.size == 1) (w + padL) / 2 else padL + step * i
+            val y = h - pad - (h - 2 * pad) * e.v / max
+            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        cv.drawPath(path, line)
+        pts.forEachIndexed { i, e ->
+            val x = if (pts.size == 1) (w + padL) / 2 else padL + step * i
+            val y = h - pad - (h - 2 * pad) * e.v / max
+            dot.color = Data.nearest(e.v).color; cv.drawCircle(x, y, 7f * resources.displayMetrics.density, dot)
+        }
+    }
+}
+
+class DiaryActivity : BaseActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        page("Tagebuch")
+        render()
+    }
+
+    private fun render() {
+        content.removeAllViews()
+        val all = Diary.all(this)
+        content.addView(text("Dein Verlauf bleibt auf diesem Handy.", 14f, DIM, top = 0))
+        content.addView(button("＋ Eintrag hinzufügen") { add() })
+        if (all.isEmpty()) {
+            content.addView(text("Noch keine Einträge. Ordne dich ein oder füge heute einen Eintrag hinzu.", 16f, TEXT, top = 16))
+        } else {
+            content.addView(card(text("Verlauf (letzte 30 Einträge)", 15f, GOLD, true, 0), ChartView(this, all).apply {
+                layoutParams = LinearLayout.LayoutParams(-1, dp(190)).apply { topMargin = dp(8) } }))
+            val f = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.GERMANY)
+            all.reversed().forEach { e ->
+                val l = Data.nearest(e.v)
+                content.addView(card(
+                    text("${l.name} (${l.v})", 17f, TEXT, true, 0),
+                    text(f.format(Date(e.t)) + (if (e.note.isNotBlank()) "\n" + e.note else ""), 14f, DIM, top = 4),
+                    text("Löschen", 13f, GOLD, top = 8).apply { setPadding(0, dp(6), dp(12), dp(6)); setOnClickListener {
+                        AlertDialog.Builder(this@DiaryActivity).setMessage("Eintrag löschen?").setPositiveButton("Löschen") { _, _ -> Diary.remove(this@DiaryActivity, e.t); render() }.setNegativeButton("Abbrechen", null).show() } },
+                    accent = l.color
+                ))
+            }
+        }
+        hintBox()
+    }
+
+    private fun add() {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(12), dp(20), 0) }
+        val sp = Spinner(this).apply { adapter = ArrayAdapter(this@DiaryActivity, android.R.layout.simple_spinner_dropdown_item, Data.levels.map { "${it.name} (${it.v})" }); setSelection(Data.levels.indexOfFirst { it.v == 200 }) }
+        val note = EditText(this).apply { hint = "Notiz (freiwillig)" }
+        box.addView(sp); box.addView(note)
+        AlertDialog.Builder(this).setTitle("Wo war ich heute?").setView(box)
+            .setPositiveButton("Speichern") { _, _ -> Diary.add(this, Data.levels[sp.selectedItemPosition].v, note.text.toString().trim()); render() }
+            .setNegativeButton("Abbrechen", null).show()
+    }
+}

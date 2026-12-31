@@ -1,0 +1,75 @@
+package de.autoknigge.stufen
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.TextView
+import java.util.Calendar
+
+class MainActivity : BaseActivity() {
+    companion object {
+        private const val URL_HOME = "https://autoknigge.de"
+        private const val URL_APPS = "https://autoknigge.de/apps/"
+        private const val URL_IMPRINT = "https://autoknigge.de/impressum"
+        private const val URL_PRIVACY = "https://autoknigge.de/stufen/datenschutz.html"
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        page("Stufen des Bewusstseins", startAd = true, autoStart = false)
+        val v = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "" }
+        content.addView(text("Version $v", 11f, DIM, top = 0).apply { gravity = Gravity.CENTER })
+        content.addView(text("Verstehe, wo du gerade stehst, und finde konkrete nächste Schritte.", 16f, TEXT, top = 4).apply { gravity = Gravity.CENTER })
+
+        val t1 = tile("🧭", "Wo stehe ich?", "8 Fragen", R.drawable.bg_tile_gruen) { startActivity(Intent(this, CheckActivity::class.java)) }
+        val t2 = tile("🪜", "Die Stufen", "Skala von 20 bis 700", R.drawable.bg_tile_ocker) { startActivity(Intent(this, ScaleActivity::class.java)) }
+        val t3 = tile("🌿", "Übungen", "Kurz und konkret", R.drawable.bg_tile_braun) { startActivity(Intent(this, PracticeActivity::class.java)) }
+        val t4 = tile("📓", "Tagebuch", "Dein Verlauf", R.drawable.bg_tile_gruen) { startActivity(Intent(this, DiaryActivity::class.java)) }
+        content.addView(row(t1, t2)); content.addView(row(t3, t4))
+
+        val day = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
+        content.addView(card(
+            text("💡 Tipp für heute", 15f, GOLD, true, 0),
+            text(Data.tips[day % Data.tips.size], 17f, TEXT, top = 6)
+        ))
+
+        val last = Diary.all(this).lastOrNull()
+        if (last != null) {
+            val l = Data.byValue(last.v)
+            content.addView(card(
+                text("Zuletzt eingeordnet: ${l.name} (${l.v})", 15f, TEXT, true, 0),
+                text("Dein nächster Schritt: " + (Data.next(l)?.let { "Richtung ${it.name}" } ?: "Stille und Dankbarkeit pflegen"), 14f, DIM, top = 4),
+                button("Weiter mit ${l.name}") { startActivity(Intent(this, LevelActivity::class.java).putExtra("v", l.v)) },
+                accent = l.color
+            ))
+        }
+
+        hintBox()
+
+        val links = LinearLayout(this).apply { gravity = Gravity.CENTER; orientation = LinearLayout.HORIZONTAL }
+        fun link(label: String, url: String?, v: android.view.View? = null): TextView = TextView(this).apply {
+            text = label; textSize = 12.5f; setTextColor(GOLD); setPadding(dp(6), dp(10), dp(6), dp(10)); Ui.underline(this)
+            if (url != null) setOnClickListener { Ui.openUrl(this@MainActivity, url) }
+        }
+        links.addView(link("Datenschutz", URL_PRIVACY)); links.addView(link("Impressum", URL_IMPRINT))
+        adLink = link("Werbe-Einstellungen", null)
+        links.addView(adLink)
+        content.addView(links)
+        // Der Link wird erst im Start-Ablauf an die AdManager-Instanz gebunden.
+        ads = AdManager(this, rootView.getChildAt(2) as android.widget.FrameLayout, adLink, true)
+        content.addView(text("Kostenlos, finanziert durch Werbung. Einstellungen jederzeit änderbar.", 12.5f, TEXT).apply { gravity = Gravity.CENTER })
+
+        val slot = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; visibility = android.view.View.GONE
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) } }
+        content.addView(slot)
+        content.addView(link("Eine Idee von autoknigge.de", URL_HOME).apply { gravity = Gravity.CENTER; textSize = 14f })
+        content.addView(link("Weitere Apps von autoknigge.de", URL_APPS).apply { gravity = Gravity.CENTER })
+
+        Intro.run(this) {
+            ads.start()
+            ads.loadNative(slot, GOLD, TEXT, PANEL)
+            AdManager.preloadInter(this)
+        }
+    }
+}
