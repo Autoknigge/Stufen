@@ -184,6 +184,16 @@ object Data {
     fun next(l: Level): Level? = levels.getOrNull(levels.indexOf(l) + 1)
 
     val practices = listOf(
+        Practice("praesenz", "Präsenz-Pause", 2, "Der kürzeste Weg ins Jetzt.",
+            listOf("Halte kurz inne, was auch immer du gerade tust.", "Atme dreimal langsam aus, länger als ein.", "Spüre deine Füße und deine Hände.", "Sage dir innerlich: „Jetzt.“"), 20, 700),
+        Practice("innenkoerper", "Den Körper von innen spüren", 5, "Bringt Aufmerksamkeit aus dem Denken in das Lebendige im Körper.",
+            listOf("Setze dich ruhig hin und schließe die Augen.", "Spüre deine Hände von innen: Wärme, Kribbeln, Druck.", "Weite das Spüren auf Arme, Füße, Beine und den ganzen Körper aus.", "Bleibe ein paar Atemzüge im ganzen Körpergefühl.", "Öffne die Augen und nimm dieses Gefühl mit."), 20, 700),
+        Practice("beobachter", "Gedanken beobachten", 5, "Du bist nicht dein Denken, du kannst es beobachten.",
+            listOf("Setze dich und achte auf deine Gedanken, als wären sie Wolken.", "Wenn ein Gedanke kommt, sage innerlich „Denken“.", "Frage dich: Wer bemerkt gerade diesen Gedanken?", "Kehre zum Atem zurück, sobald du dich verfängst."), 100, 700),
+        Practice("jetzt_ja", "Dem Moment innerlich Ja sagen", 3, "Weniger Widerstand heißt oft mehr Weite.",
+            listOf("Bemerke, wogegen du dich gerade innerlich wehrst.", "Versuche nicht, es zu ändern, nur es zu sehen.", "Sage innerlich: „Gerade ist es so.“", "Spüre, ob sich etwas im Körper löst. Dann handle, wenn nötig, aus dieser Ruhe."), 50, 500),
+        Practice("warten", "Wartezeit als Übung", 3, "Wartezeiten sind kleine Geschenke für Präsenz.",
+            listOf("Wenn du das nächste Mal warten musst, lege das Handy weg.", "Spüre deinen Atem und deinen Körper.", "Schaue dich um, ohne zu bewerten."), 100, 700),
         Practice("atmen", "4-6-Atmung", 5, "Verlängertes Ausatmen beruhigt Körper und Gedanken.",
             listOf("Setze dich bequem hin.", "Atme vier Sekunden durch die Nase ein.", "Atme sechs Sekunden langsam durch den Mund aus.", "Wiederhole das fünf Minuten lang.", "Spüre am Ende kurz nach: Was hat sich verändert?"), 20, 250),
         Practice("erden", "5-4-3-2-1 Erdung", 3, "Holt dich aus dem Gedankenkarussell in den Augenblick.",

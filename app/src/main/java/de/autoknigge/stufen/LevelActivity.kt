@@ -22,6 +22,7 @@ class LevelActivity : BaseActivity() {
             text(if (n != null) "Konkret: so kommst du in Richtung ${n.name}" else "Konkret: so bleibst du auf dem Weg", 15f, GOLD, true, 0),
             *l.steps.mapIndexed { i, s -> text("${i + 1}. $s", 16f, TEXT, top = 10) }.toTypedArray()
         ))
+        content.addView(text("Bildlich gesprochen: " + (if (l.v < 200) "eine enge, schwere Schwingung" else if (l.v < 400) "eine mittlere, tragende Schwingung" else "eine weite, leichte Schwingung") + ". Das ist ein Bild, kein Messwert.", 13.5f, DIM, top = 12))
         content.addView(text("Passende Übungen", 16f, GOLD, true, 16))
         l.practices.forEach { id ->
             val p = Data.practice(id)
