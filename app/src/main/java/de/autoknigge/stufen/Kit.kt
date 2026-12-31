@@ -55,8 +55,36 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     override fun onResume() { super.onResume(); if (::ads.isInitialized) ads.resume() }
-    override fun onPause() { if (::ads.isInitialized) ads.pause(); super.onPause() }
-    override fun onDestroy() { if (::ads.isInitialized) ads.destroy(); super.onDestroy() }
+    override fun onPause() { if (::ads.isInitialized) ads.pause(); voiceOrNull?.stop(); super.onPause() }
+    override fun onDestroy() { if (::ads.isInitialized) ads.destroy(); voiceOrNull?.shutdown(); super.onDestroy() }
+
+    // Sprachausgabe (Android-Sprachsynthese, lokal, ohne Berechtigung)
+    private var voiceOrNull: Voice? = null
+    val voice: Voice get() = voiceOrNull ?: Voice(this).also { voiceOrNull = it }
+
+    /** Schalter fuer das Vorlesen. */
+    fun voiceToggle(): TextView {
+        fun label() = if (voice.on) "🔊 Vorlesen: an" else "🔈 Vorlesen: aus"
+        return text(label(), 14f, GOLD, true, 8).apply {
+            gravity = Gravity.CENTER; setPadding(dp(8), dp(10), dp(8), dp(10))
+            setOnClickListener { voice.on = !voice.on; this.text = label(); if (voice.on) speakScreen() }
+        }
+    }
+
+    /** Liest alle Textfelder des aktuellen Inhalts vor (ohne Knoepfe, Zaehler, Punkte). */
+    fun speakScreen() {
+        if (!voice.on) return
+        val parts = ArrayList<String>()
+        fun walk(v: View) {
+            if (v is ViewGroup) { for (i in 0 until v.childCount) walk(v.getChildAt(i)); return }
+            if (v is TextView && !v.isClickable) {
+                val t = v.text.toString().trim()
+                if (t.length > 3 && !t.contains("●") && !t.startsWith("Vorlesen") && !t.matches(Regex("[0-9 /✓]+"))) parts.add(t)
+            }
+        }
+        walk(content)
+        voice.say(parts)
+    }
 
     fun text(s: String, size: Float = 16f, color: Int = TEXT, bold: Boolean = false, top: Int = 8): TextView =
         TextView(this).apply {
@@ -209,4 +237,47 @@ object Diary {
         val a = JSONArray(); list.forEach { a.put(JSONObject().put("t", it.t).put("v", it.v).put("n", it.note).put("g", it.trig)) }
         c.getSharedPreferences(P, Context.MODE_PRIVATE).edit().putString(K, a.toString()).apply()
     }
+}
+
+
+/** Einfache Sprachausgabe ueber die Android-Sprachsynthese (Deutsch, langsam, mit Pausen). */
+class Voice(ctx: Context) {
+    private val prefs = ctx.applicationContext.getSharedPreferences("stufen", Context.MODE_PRIVATE)
+    private var tts: android.speech.tts.TextToSpeech? = null
+    private var ready = false
+    private var pending: List<String>? = null
+    var on: Boolean
+        get() = prefs.getBoolean("voice", false)
+        set(v) { prefs.edit().putBoolean("voice", v).apply(); if (!v) stop() }
+
+    init {
+        tts = android.speech.tts.TextToSpeech(ctx.applicationContext) { st ->
+            if (st == android.speech.tts.TextToSpeech.SUCCESS) {
+                val r = tts?.setLanguage(java.util.Locale.GERMAN)
+                ready = r != android.speech.tts.TextToSpeech.LANG_MISSING_DATA && r != android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED
+                tts?.setSpeechRate(0.85f)
+                pending?.let { p -> pending = null; say(p) }
+            }
+        }
+    }
+
+    private fun clean(t: String) = t.replace(Regex("[•●○✓⏸‹›👁✨🌊🔊🔈]"), "").replace("„", "").replace("“", "").replace("…", ", ").trim()
+
+    fun say(parts: List<String>) {
+        if (!on) return
+        if (!ready) { pending = parts; return }
+        val e = tts ?: return
+        e.stop()
+        var first = true
+        parts.forEach { block ->
+            block.split("\n").map { clean(it) }.filter { it.isNotEmpty() }.forEach { line ->
+                e.speak(line, if (first) android.speech.tts.TextToSpeech.QUEUE_FLUSH else android.speech.tts.TextToSpeech.QUEUE_ADD, null, "v")
+                e.playSilentUtterance(900, android.speech.tts.TextToSpeech.QUEUE_ADD, "p")
+                first = false
+            }
+        }
+    }
+
+    fun stop() { tts?.stop() }
+    fun shutdown() { tts?.stop(); tts?.shutdown(); tts = null }
 }
