@@ -68,6 +68,19 @@ class DiaryActivity : BaseActivity() {
                 text("Überleben (unter 200): $under Einträge\nGestalten (ab 200): $over Einträge", 15f, TEXT, top = 6),
                 text(if (tags.isEmpty()) "Tipp: Schreibe in Notizen Schlagworte mit #, zum Beispiel #arbeit, #schlaf." else "Häufige Schlagworte: " + tags.joinToString("  ") { "${it.key} (${it.value})" }, 13.5f, DIM, top = 8)
             ))
+            val week = all.filter { it.t > System.currentTimeMillis() - 7L * 24 * 3600 * 1000 }
+            val typ = Types.get(this)
+            val lines = mutableListOf<String>()
+            Types.triggers.forEach { tg ->
+                val w = week.filter { it.trig == tg }
+                if (w.size >= 2) lines.add("Nach „$tg“ lagst du in ${w.count { it.v < 200 }} von ${w.size} Einträgen unter 200.")
+            }
+            if (typ != null) { val n = week.count { it.v in typ.stress }; if (n > 0) lines.add("$n Einträge lagen in deinem typischen Stress-Sog (Typ ${typ.n}).") }
+            content.addView(card(
+                text("Wochen-Spiegel", 15f, GOLD, true, 0),
+                text(if (week.size < 3) "Noch zu wenig Einträge in den letzten 7 Tagen. Ab 3 Einträgen zeigt sich ein Muster." else (if (lines.isEmpty()) "${week.size} Einträge in den letzten 7 Tagen. Noch kein klares Muster." else lines.joinToString("\n")), 14.5f, TEXT, top = 6),
+                text("Muster statt Urteil: Sie zeigen, was dir hilft, nicht was falsch ist.", 12.5f, DIM, top = 6)
+            ))
             content.addView(card(text("Verlauf (letzte 30 Einträge)", 15f, GOLD, true, 0), ChartView(this, all).apply {
                 layoutParams = LinearLayout.LayoutParams(-1, dp(190)).apply { topMargin = dp(8) } }))
             val f = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.GERMANY)
@@ -75,7 +88,7 @@ class DiaryActivity : BaseActivity() {
                 val l = Data.nearest(e.v)
                 content.addView(card(
                     text("${l.name} (${l.v})", 17f, TEXT, true, 0),
-                    text(f.format(Date(e.t)) + (if (e.note.isNotBlank()) "\n" + e.note else ""), 14f, DIM, top = 4),
+                    text(f.format(Date(e.t)) + (if (e.trig.isNotBlank()) " · " + e.trig else "") + (if (e.note.isNotBlank()) "\n" + e.note else ""), 14f, DIM, top = 4),
                     text("Löschen", 13f, GOLD, top = 8).apply { setPadding(0, dp(6), dp(12), dp(6)); setOnClickListener {
                         AlertDialog.Builder(this@DiaryActivity).setMessage("Eintrag löschen?").setPositiveButton("Löschen") { _, _ -> Diary.remove(this@DiaryActivity, e.t); render() }.setNegativeButton("Abbrechen", null).show() } },
                     accent = l.color

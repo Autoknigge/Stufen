@@ -74,11 +74,35 @@ class CheckActivity : BaseActivity() {
             text("Deine nächsten Schritte" + (n?.let { " Richtung ${it.name}" } ?: ""), 16f, GOLD, true, 0),
             *l.steps.mapIndexed { i, s -> text("${i + 1}. $s", 16f, TEXT, top = 10) }.toTypedArray()
         ))
+        var trig = ""
+        val typ = Types.get(this)
+        if (typ != null) content.addView(card(
+            text("Für Typ ${typ.n}: ${typ.name}", 16f, GOLD, true, 0),
+            text("Deine Frage heute: " + typ.ask, 16f, TEXT, top = 8),
+            text("Einladung: " + typ.growth, 14.5f, DIM, top = 6),
+            if (l.v in typ.stress) text("Diese Stufe gehört zu deinem typischen Stress-Sog. Das ist ein Muster, kein Versagen.", 14f, TEXT, top = 8) else text("", 1f, TEXT, top = 0)
+        ))
+        content.addView(text("Was hat dich heute ausgelöst? (freiwillig)", 15f, GOLD, true, 16))
+        val reframe = text("", 15f, TEXT, top = 8)
+        val trigRow = android.widget.LinearLayout(this).apply { orientation = android.widget.LinearLayout.VERTICAL }
+        Types.triggers.forEach { tg ->
+            trigRow.addView(button(tg, R.drawable.bg_chip) {}.apply { textSize = 15f; minHeight = dp(44); setTextColor(GOLD) }.also { b ->
+                b.setOnClickListener { trig = tg; reframe.text = (typ?.reframe?.get(tg) ?: "Atme dreimal aus und frage dich: Was brauche ich jetzt?"); b.text = "✓ $tg" }
+            })
+        }
+        content.addView(trigRow); content.addView(reframe)
+        if (l.v >= 350) {
+            content.addView(card(
+                text("Ego-Check: ist das echt?", 16f, GOLD, true, 0),
+                *Types.egoCheck.map { text("• $it", 15f, TEXT, top = 8) }.toTypedArray(),
+                text(if (typ != null && l.v in typ.fake) typ.fakeText else "Ein hoher Wert kann auch Schutz sein. Ehrliche Gegenfragen sind ein gutes Zeichen.", 14f, DIM, top = 10)
+            ))
+        }
         content.addView(button("Passende Übungen ansehen", R.drawable.bg_tile_ocker) {
             startActivity(Intent(this, LevelActivity::class.java).putExtra("v", l.v))
         })
         content.addView(button("Ins Tagebuch speichern") {
-            Diary.add(this, l.v, "Einordnung")
+            Diary.add(this, l.v, "Einordnung", trig)
             AdManager.showInter(this) { finish() }
         })
         content.addView(button("Noch einmal", R.drawable.bg_tile_braun) { showStart() }.apply { setTextColor(TEXT) })

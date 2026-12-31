@@ -103,13 +103,13 @@ open class BaseActivity : AppCompatActivity() {
         addView(a, LinearLayout.LayoutParams(0, -2, 1f)); addView(b, LinearLayout.LayoutParams(0, -2, 1f))
     }
 
-    fun levelChip(l: Level, onClick: () -> Unit): LinearLayout = LinearLayout(this).apply {
+    fun levelChip(l: Level, tag: String = "", onClick: () -> Unit): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
         background = GradientDrawable().apply { setColor(l.color); cornerRadius = dp(16).toFloat(); setStroke(dp(2), 0xFFC9A648.toInt()) }
         setPadding(dp(14), dp(12), dp(14), dp(12))
         layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) }
         addView(TextView(context).apply { text = "${l.v}"; textSize = 15f; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD); minWidth = dp(46) })
-        addView(TextView(context).apply { text = l.name; textSize = 18f; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD) }, LinearLayout.LayoutParams(0, -2, 1f))
+        addView(TextView(context).apply { text = l.name + tag; textSize = 18f; setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD) }, LinearLayout.LayoutParams(0, -2, 1f))
         addView(TextView(context).apply { text = "›"; textSize = 22f; setTextColor(Color.WHITE) })
         setOnClickListener { onClick() }
     }
@@ -119,18 +119,18 @@ open class BaseActivity : AppCompatActivity() {
 
 /** Tagebuch: Einträge als JSON in den privaten App-Einstellungen. */
 object Diary {
-    class Entry(val t: Long, val v: Int, val note: String)
+    class Entry(val t: Long, val v: Int, val note: String, val trig: String = "")
     private const val P = "stufen"
     private const val K = "diary"
 
     fun all(c: Context): List<Entry> {
         val s = c.getSharedPreferences(P, Context.MODE_PRIVATE).getString(K, "[]") ?: "[]"
         val a = JSONArray(s)
-        return (0 until a.length()).map { val o = a.getJSONObject(it); Entry(o.getLong("t"), o.getInt("v"), o.optString("n")) }
+        return (0 until a.length()).map { val o = a.getJSONObject(it); Entry(o.getLong("t"), o.getInt("v"), o.optString("n"), o.optString("g")) }
     }
 
-    fun add(c: Context, v: Int, note: String) {
-        val list = all(c).toMutableList(); list.add(Entry(System.currentTimeMillis(), v, note))
+    fun add(c: Context, v: Int, note: String, trig: String = "") {
+        val list = all(c).toMutableList(); list.add(Entry(System.currentTimeMillis(), v, note, trig))
         save(c, list)
     }
 
@@ -143,7 +143,7 @@ object Diary {
             val a = JSONArray(json.trim()); val have = all(c).map { it.t }.toSet()
             val add = (0 until a.length()).map { a.getJSONObject(it) }
                 .filter { it.has("t") && it.has("v") && it.getLong("t") !in have }
-                .map { Entry(it.getLong("t"), it.getInt("v"), it.optString("n")) }
+                .map { Entry(it.getLong("t"), it.getInt("v"), it.optString("n"), it.optString("g")) }
             save(c, (all(c) + add).sortedBy { it.t }); add.size
         } catch (e: Exception) { -1 }
     }
@@ -153,7 +153,7 @@ object Diary {
     fun remove(c: Context, t: Long) = save(c, all(c).filter { it.t != t })
 
     private fun save(c: Context, list: List<Entry>) {
-        val a = JSONArray(); list.forEach { a.put(JSONObject().put("t", it.t).put("v", it.v).put("n", it.note)) }
+        val a = JSONArray(); list.forEach { a.put(JSONObject().put("t", it.t).put("v", it.v).put("n", it.note).put("g", it.trig)) }
         c.getSharedPreferences(P, Context.MODE_PRIVATE).edit().putString(K, a.toString()).apply()
     }
 }

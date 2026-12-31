@@ -36,6 +36,7 @@ class MainActivity : BaseActivity() {
         val t3 = tile("🌿", "Übungen", "Kurz und konkret", R.drawable.bg_tile_braun) { startActivity(Intent(this, PracticeActivity::class.java)) }
         val t4 = tile("📓", "Tagebuch", "Dein Verlauf", R.drawable.bg_tile_gruen) { startActivity(Intent(this, DiaryActivity::class.java)) }
         content.addView(row(t1, t2)); content.addView(row(t3, t4))
+        content.addView(button("🔷 Mein Enneagramm-Typ" + (Types.get(this)?.let { " (${it.n})" } ?: ""), R.drawable.bg_tile_ocker) { startActivity(Intent(this, TypeActivity::class.java)) })
         content.addView(button("⚙ Einstellungen & Glossar", R.drawable.bg_tile_braun) { startActivity(Intent(this, SettingsActivity::class.java)) }.apply { setTextColor(TEXT) })
 
         val day = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
