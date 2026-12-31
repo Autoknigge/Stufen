@@ -25,7 +25,7 @@ class SchwingungActivity : BaseActivity() {
         }
         content.addView(card(
             text("Im Alltag", 16f, GOLD, true, 0),
-            text("• Nutze Wartezeiten als Übung.\\n• Spüre beim Gehen deine Füße.\\n• Lege vor dem Einschlafen kurz eine Hand aufs Herz und atme ruhig.\\n• Wenn du dich eng fühlst: nicht kämpfen, nur bemerken.", 15f, TEXT, top = 8)
+            text("• Nutze Wartezeiten als Übung.\n• Spüre beim Gehen deine Füße.\n• Lege vor dem Einschlafen kurz eine Hand aufs Herz und atme ruhig.\n• Wenn du dich eng fühlst: nicht kämpfen, nur bemerken.", 15f, TEXT, top = 8)
         ))
         content.addView(text("Ein Weg, kein Zwang: Auch enge Tage gehören dazu. Bei starker Belastung hilft ein Gespräch mit einem Arzt oder der Telefonseelsorge (0800 111 0 111).", 13f, DIM, top = 12))
         hintBox()
