@@ -37,7 +37,9 @@ class MainActivity : BaseActivity() {
         val t4 = tile("🔷", "Selbsterkenntnis", "Ego-Check, Enneagramm", R.drawable.bg_tile_gruen) { startActivity(Intent(this, SelbstActivity::class.java)) }
         val t5 = tile("📓", "Tagebuch", "Verlauf, Wochen-Spiegel", R.drawable.bg_tile_ocker) { startActivity(Intent(this, DiaryActivity::class.java)) }
         val t6 = tile("⚙", "Einstellungen", "Glossar, Sicherung", R.drawable.bg_tile_braun) { startActivity(Intent(this, SettingsActivity::class.java)) }
-        content.addView(row(t1, t2)); content.addView(row(t3, t4)); content.addView(row(t5, t6))
+        content.addView(row(t1, t2)); content.addView(row(t3, t4)); val t7 = tile("🤝", "Bewusst leben", "Alltag, Beziehungen, Beitrag", R.drawable.bg_tile_gruen) { startActivity(Intent(this, BewusstActivity::class.java)) }
+        val t8 = tile("🌱", "Über diese App", "Leitgedanke", R.drawable.bg_tile_ocker) { startActivity(Intent(this, UeberActivity::class.java)) }
+        content.addView(row(t5, t6)); content.addView(row(t7, t8))
 
         val day = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
         val m = Data.moments[day % Data.moments.size]
