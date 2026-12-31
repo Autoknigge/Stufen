@@ -70,6 +70,11 @@ class CheckActivity : BaseActivity() {
             text(l.feel, 16f, TEXT, top = 10),
             accent = l.color
         ))
+        content.addView(card(
+            text("Wer nimmt das wahr?", 16f, GOLD, true, 0),
+            text("Du erlebst gerade: ${l.name}. Kannst du dieses Erleben bemerken, ohne dich ganz damit gleichzusetzen? Du bist nicht die Stelle auf der Skala. Du bist die, die sie anschaut.", 15f, TEXT, top = 6),
+            button("Zur Übung: Beobachten", R.drawable.bg_tile_gruen) { startActivity(Intent(this, BeobachterActivity::class.java)) }.apply { setTextColor(TEXT) }
+        ))
         content.addView(text("Dein Ergebnis beschreibt deine momentane Selbstwahrnehmung, nicht deine Persönlichkeit und nicht deinen dauerhaften Entwicklungsstand. Morgen kann es anders sein.", 13.5f, DIM))
         content.addView(card(
             text("Deine nächsten Schritte" + (n?.let { " Richtung ${it.name}" } ?: ""), 16f, GOLD, true, 0),

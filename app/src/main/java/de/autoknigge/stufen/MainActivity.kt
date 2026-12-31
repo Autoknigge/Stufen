@@ -29,9 +29,12 @@ class MainActivity : BaseActivity() {
             layoutParams = android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { leftMargin = dp(22); bottomMargin = dp(12) }
         })
         content.addView(logo)
-        content.addView(text("Verstehe, wo du gerade stehst, und finde konkrete nächste Schritte.", 16f, TEXT, top = 8).apply { gravity = Gravity.CENTER })
+        content.addView(text("Wer nimmt das wahr?", 22f, GOLD, true, 10).apply { gravity = Gravity.CENTER })
+        content.addView(text("Du bist nicht nur das, was du denkst, fühlst und erlebst. Du kannst dein Erleben wahrnehmen.", 15.5f, TEXT, top = 4).apply { gravity = Gravity.CENTER })
+        content.addView(button("✨ Die Reise beginnen") { startActivity(Intent(this, ReiseActivity::class.java)) })
+        content.addView(button("👁 Das Bewusstsein hinter dem Erleben", R.drawable.bg_tile_gruen) { startActivity(Intent(this, BeobachterActivity::class.java)) }.apply { setTextColor(TEXT) })
 
-        val t1 = tile("🧭", "Standort", "Wo stehe ich?", R.drawable.bg_tile_gruen) { startActivity(Intent(this, CheckActivity::class.java)) }
+        val t1 = tile("🧭", "Standort", "Orientierung auf der Skala", R.drawable.bg_tile_gruen) { startActivity(Intent(this, CheckActivity::class.java)) }
         val t2 = tile("🪜", "Die 17 Stufen", "Von Scham bis Frieden", R.drawable.bg_tile_ocker) { startActivity(Intent(this, ScaleActivity::class.java)) }
         val t3 = tile("🌿", "Praxis", "Übungen, Raum-Check", R.drawable.bg_tile_braun) { startActivity(Intent(this, PraxisActivity::class.java)) }
         val t4 = tile("🔷", "Selbsterkenntnis", "Ego-Check, Enneagramm", R.drawable.bg_tile_gruen) { startActivity(Intent(this, SelbstActivity::class.java)) }
@@ -87,6 +90,8 @@ class MainActivity : BaseActivity() {
 
         Intro.run(this) {
             ads.start()
+            val pr = getSharedPreferences("stufen", android.content.Context.MODE_PRIVATE)
+            if (!pr.getBoolean("reise_seen", false)) { pr.edit().putBoolean("reise_seen", true).apply(); startActivity(Intent(this, ReiseActivity::class.java)) }
             ads.loadNative(slot, GOLD, TEXT, PANEL)
             AdManager.preloadInter(this)
         }

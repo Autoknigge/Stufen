@@ -193,6 +193,8 @@ object Data {
         Moment("Etwas Gutes geschehen lassen", "Nicht jeder Moment muss verbessert werden. Manchmal genügt es, ihn zu bemerken.", "Nimm dir heute einen schönen Moment bewusst Zeit, ohne ihn zu teilen oder festzuhalten.", "Welcher Moment war heute still schön?"),
         Moment("Ein freundlicher Satz an dich", "Wie du mit dir sprichst, prägt, wie du dich fühlst.", "Ersetze heute einmal einen strengen inneren Satz durch einen freundlichen.", "Welcher freundliche Satz hat mir gut getan?"),
         Moment("Mein kleiner Beitrag", "Du musst die Welt nicht retten. Ein freundliches Wort kann reichen.", "Tu heute etwas Kleines, das für einen anderen Menschen den Tag leichter macht.", "Was ist durch mein Dasein heute ein wenig besser geworden?"),
+        Moment("Wer bemerkt das?", "Immer wenn du bemerkst, dass du dich ärgerst, bist du in diesem Moment schon ein kleines Stück weiter als der Ärger.", "Sage heute dreimal innerlich: „Da ist Ärger“, „Da ist Sorge“ oder „Da ist Eile“, statt „Ich bin …“.", "Was habe ich heute an mir bemerkt, ohne es sofort zu ändern?"),
+        Moment("Mehr als der Moment", "Ein schwieriger Moment ist nicht dein ganzes Leben. Du bist der Raum, in dem er auftaucht.", "Frage dich einmal am Tag: Wer nimmt gerade wahr, was ich erlebe?", "Was hat sich verändert, als ich das gefragt habe?"),
         Moment("Spannung bemerken", "Verspannung ist oft Gedanken-Stau. Ein bewusster Atemzug löst manches.", "Lass beim Ausatmen die Schultern fallen. Wiederhole das fünfmal.", "Wann hat mir heute eine Pause gutgetan?")
     )
 

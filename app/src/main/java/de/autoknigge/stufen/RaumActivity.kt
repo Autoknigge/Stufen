@@ -57,6 +57,7 @@ class RaumActivity : BaseActivity() {
         content.addView(text(
             "Versuche nicht, es wegzumachen. Sage innerlich: „Du darfst da sein.“\n\nDrei Atemzüge lang musst du nichts ändern. Beobachte nur: Wie fühlt es sich jetzt an, wenn du ihm Platz lässt?" +
                 (if (feeling.isNotEmpty()) "\n\nDein Gefühl gerade: $feeling." else ""), 16f, TEXT))
+        content.addView(text("Und bemerke: Wer nimmt dieses Gefühl gerade wahr? Das Wahrnehmen selbst bleibt ruhig, auch wenn das Gefühl stark ist.", 15f, GOLD, top = 14))
         content.addView(button("Weiter zum Nach-Check") { step4() })
     }
 

@@ -13,6 +13,11 @@ class UeberActivity : BaseActivity() {
             text("Bewusstheit zeigt sich nicht darin, auf welcher Stufe du dich siehst, sondern darin, wie du dem Leben und anderen Menschen begegnest. Die Skala gibt Orientierung, niemals eine Rangordnung. Sie bewertet weder dich noch andere.", 15.5f, TEXT, top = 10)
         ))
         content.addView(card(
+            text("Zwei Leitsätze", 17f, GOLD, true, 0),
+            text("Du kannst dein Leben verändern, ohne dich selbst zu erkennen. Du kannst dich selbst erkennen, ohne dein Leben zu verändern. Wirkliche Entwicklung beginnt dort, wo beides zusammenkommt.", 15.5f, TEXT, top = 10),
+            text("Du bist nicht nur das, was du denkst, fühlst und erlebst. Du kannst lernen, dein eigenes Erleben bewusst wahrzunehmen und dadurch freier mit dir selbst und der Welt umzugehen.", 15.5f, GOLD, true, 12)
+        ))
+        content.addView(card(
             text("Drei Ebenen, sauber getrennt", 17f, GOLD, true, 0),
             text("1. Psychologisches Wissen", 15.5f, TEXT, true, 10),
             text("Die Übungen sind inspiriert von Achtsamkeit, Emotionsregulation, Selbstmitgefühl und Methoden der kognitiven Verhaltenstherapie.", 14.5f, DIM, top = 2),
