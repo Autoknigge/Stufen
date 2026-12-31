@@ -124,7 +124,7 @@ class TiefeActivity : BaseActivity() {
 
     private fun ueberlassen() {
         inHub = false; reset()
-        clips = listOf(R.raw.n06, R.raw.n07, R.raw.n08, R.raw.n09)
+        clips = listOf(R.raw.n06, R.raw.n07, R.raw.n08)
         content.addView(text("Schritt 5 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text(feeling, 26f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
         content.addView(text("Du kannst dich diesem Gefühl überlassen.\n\nDu kannst es vollständig annehmen.\n\nDu kannst gespannt sein, wie stark es in dir ist.\n\nUnd das kann dir helfen, tiefer anzukommen.", 18f, TEXT, top = 18).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.25f) })
@@ -144,7 +144,7 @@ class TiefeActivity : BaseActivity() {
 
     private fun ende() {
         inHub = false; reset()
-        clips = listOf(R.raw.n10)
+        clips = listOf(R.raw.n09)
         content.addView(card(
             text("Du kannst jetzt die Augen öffnen.", 21f, GOLD, true, 0),
             text("Spüre deine Füße und deine Hände. Sieh dich im Raum um. Atme ruhig. Trinke etwas Wasser.\n\nDas Öffnen der Augen ist das Zeichen, zurück im Alltag anzukommen. Nimm mit, was du erlebt hast, ohne es einordnen zu müssen.", 16.5f, TEXT, top = 10)
