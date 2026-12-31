@@ -10,7 +10,37 @@ class CheckActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         page("Wo stehe ich?")
-        showQuestion()
+        showStart()
+    }
+
+    private fun showStart() {
+        content.removeAllViews()
+        content.addView(text("Wie möchtest du dich einordnen?", 18f, GOLD, true, 4))
+        content.addView(text("Beides ist eine Selbsteinschätzung und gilt nur für heute.", 14f, DIM))
+        content.addView(button("8 Fragen beantworten") { q = 0; answers.fill(-1); showQuestion() })
+        content.addView(button("Schnell mit dem Schieberegler", R.drawable.bg_tile_ocker) { showSlider() })
+        hintBox()
+    }
+
+    private fun showSlider() {
+        content.removeAllViews()
+        val n = Data.levels.size
+        var idx = Data.levels.indexOfFirst { it.v == 200 }
+        content.addView(text("Wo stehst du heute am ehesten?", 18f, GOLD, true, 4))
+        val name = text("", 26f, TEXT, true, 20).apply { gravity = android.view.Gravity.CENTER }
+        val feel = text("", 15f, DIM, top = 8).apply { gravity = android.view.Gravity.CENTER }
+        val bar = android.widget.SeekBar(this).apply { max = n - 1; progress = idx; setPadding(dp(8), dp(20), dp(8), dp(20)) }
+        fun upd() { val l = Data.levels[idx]; name.text = "${l.name} (${l.v})"; name.setTextColor(l.color); feel.text = l.feel }
+        bar.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(sb: android.widget.SeekBar?, p: Int, u: Boolean) { idx = p; upd() }
+            override fun onStartTrackingTouch(sb: android.widget.SeekBar?) {}
+            override fun onStopTrackingTouch(sb: android.widget.SeekBar?) {}
+        })
+        content.addView(name); content.addView(bar)
+        content.addView(text("← Überleben                         Gestalten →", 12f, DIM).apply { gravity = android.view.Gravity.CENTER })
+        content.addView(feel)
+        content.addView(button("Ergebnis ansehen") { showResult(Data.levels[idx].v) })
+        upd()
     }
 
     private fun showQuestion() {
@@ -22,16 +52,14 @@ class CheckActivity : BaseActivity() {
         qu.options.forEachIndexed { i, o ->
             content.addView(button(o.first, if (answers[q] == i) R.drawable.bg_btn_gold else R.drawable.bg_tile_gruen) {
                 answers[q] = i
-                if (q + 1 < Data.questions.size) { q++; showQuestion() } else showResult()
+                if (q + 1 < Data.questions.size) { q++; showQuestion() } else showResult(Data.questions.indices.map { Data.questions[it].options[answers[it]].second }.let { it.sum() / it.size })
             }.apply { textSize = 16f; if (answers[q] != i) setTextColor(TEXT) })
         }
         if (q > 0) content.addView(text("‹ Zurück", 15f, GOLD, top = 14).apply { setPadding(dp(8), dp(8), dp(8), dp(8)); setOnClickListener { q--; showQuestion() } })
     }
 
-    private fun showResult() {
+    private fun showResult(avg: Int) {
         content.removeAllViews()
-        val vals = answers.mapIndexed { i, a -> Data.questions[i].options[a].second }
-        val avg = vals.sum() / vals.size
         val l = Data.nearest(avg)
         val n = Data.next(l)
         content.addView(text("Deine Selbsteinschätzung heute", 14f, DIM, top = 0))
@@ -53,7 +81,7 @@ class CheckActivity : BaseActivity() {
             Diary.add(this, l.v, "Einordnung")
             AdManager.showInter(this) { finish() }
         })
-        content.addView(button("Noch einmal", R.drawable.bg_tile_braun) { q = 0; answers.fill(-1); showQuestion() }.apply { setTextColor(TEXT) })
+        content.addView(button("Noch einmal", R.drawable.bg_tile_braun) { showStart() }.apply { setTextColor(TEXT) })
         if (avg <= 60) content.addView(text("Wenn es dir länger schlecht geht: Sprich bitte mit einem Arzt oder anderen Menschen. Die Telefonseelsorge ist kostenlos und rund um die Uhr erreichbar: 0800 111 0 111.", 14f, TEXT, top = 16))
         hintBox()
     }

@@ -60,6 +60,14 @@ class DiaryActivity : BaseActivity() {
         if (all.isEmpty()) {
             content.addView(text("Noch keine Einträge. Ordne dich ein oder füge heute einen Eintrag hinzu.", 16f, TEXT, top = 16))
         } else {
+            val under = all.count { it.v < 200 }; val over = all.size - under
+            val tags = all.flatMap { Regex("#[\\p{L}0-9_]+").findAll(it.note).map { m -> m.value }.toList() }
+                .groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(5)
+            content.addView(card(
+                text("Auswertung", 15f, GOLD, true, 0),
+                text("Überleben (unter 200): $under Einträge\nGestalten (ab 200): $over Einträge", 15f, TEXT, top = 6),
+                text(if (tags.isEmpty()) "Tipp: Schreibe in Notizen Schlagworte mit #, zum Beispiel #arbeit, #schlaf." else "Häufige Schlagworte: " + tags.joinToString("  ") { "${it.key} (${it.value})" }, 13.5f, DIM, top = 8)
+            ))
             content.addView(card(text("Verlauf (letzte 30 Einträge)", 15f, GOLD, true, 0), ChartView(this, all).apply {
                 layoutParams = LinearLayout.LayoutParams(-1, dp(190)).apply { topMargin = dp(8) } }))
             val f = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.GERMANY)
@@ -80,7 +88,7 @@ class DiaryActivity : BaseActivity() {
     private fun add() {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(12), dp(20), 0) }
         val sp = Spinner(this).apply { adapter = ArrayAdapter(this@DiaryActivity, android.R.layout.simple_spinner_dropdown_item, Data.levels.map { "${it.name} (${it.v})" }); setSelection(Data.levels.indexOfFirst { it.v == 200 }) }
-        val note = EditText(this).apply { hint = "Notiz (freiwillig)" }
+        val note = EditText(this).apply { hint = "Notiz, Schlagworte mit # (freiwillig)" }
         box.addView(sp); box.addView(note)
         AlertDialog.Builder(this).setTitle("Wo war ich heute?").setView(box)
             .setPositiveButton("Speichern") { _, _ -> Diary.add(this, Data.levels[sp.selectedItemPosition].v, note.text.toString().trim()); render() }

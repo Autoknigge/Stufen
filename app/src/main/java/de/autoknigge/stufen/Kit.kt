@@ -134,6 +134,22 @@ object Diary {
         save(c, list)
     }
 
+    fun export(c: Context): String =
+        c.getSharedPreferences(P, Context.MODE_PRIVATE).getString(K, "[]") ?: "[]"
+
+    /** Fügt Einträge aus einer Sicherung hinzu. Gibt die Zahl der neuen Einträge zurück, -1 bei ungültigem Text. */
+    fun import(c: Context, json: String): Int {
+        return try {
+            val a = JSONArray(json.trim()); val have = all(c).map { it.t }.toSet()
+            val add = (0 until a.length()).map { a.getJSONObject(it) }
+                .filter { it.has("t") && it.has("v") && it.getLong("t") !in have }
+                .map { Entry(it.getLong("t"), it.getInt("v"), it.optString("n")) }
+            save(c, (all(c) + add).sortedBy { it.t }); add.size
+        } catch (e: Exception) { -1 }
+    }
+
+    fun clear(c: Context) = save(c, emptyList())
+
     fun remove(c: Context, t: Long) = save(c, all(c).filter { it.t != t })
 
     private fun save(c: Context, list: List<Entry>) {

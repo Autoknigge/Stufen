@@ -143,6 +143,42 @@ object Data {
             listOf("stille", "guete", "dankbarkeit"))
     )
 
+
+    /** Zusatzangaben je Stufe: Begleitgefühl, Lebensbild, Reflexionsfrage. */
+    class Extra(val emotion: String, val view: String, val ask: String)
+    private val extras = mapOf(
+        20 to Extra("Demütigung", "Das Leben fühlt sich erbärmlich an.", "Wem darf ich mich heute anvertrauen?"),
+        30 to Extra("Vorwurf", "Das Leben fühlt sich wie eine Strafe an.", "Was war wirklich mein Anteil, und was nicht?"),
+        50 to Extra("Verzweiflung", "Das Leben fühlt sich hoffnungslos an.", "Was ist die kleinste Sache, die heute möglich ist?"),
+        75 to Extra("Bedauern", "Das Leben fühlt sich traurig an.", "Was darf ich betrauern, damit es leichter wird?"),
+        100 to Extra("Besorgnis", "Das Leben fühlt sich bedrohlich an.", "Was würde ich tun, wenn ich keine Angst hätte?"),
+        125 to Extra("Begehren", "Das Leben fühlt sich enttäuschend an.", "Was suche ich wirklich hinter diesem Wunsch?"),
+        150 to Extra("Groll", "Das Leben fühlt sich wie ein Kampf an.", "Welches Bedürfnis steckt hinter meinem Ärger?"),
+        175 to Extra("Geringschätzung", "Das Leben fühlt sich fordernd an.", "Wo verteidige ich gerade mein Bild von mir?"),
+        200 to Extra("Bejahung", "Das Leben fühlt sich machbar an.", "Wofür übernehme ich heute Verantwortung?"),
+        250 to Extra("Vertrauen", "Das Leben fühlt sich in Ordnung an.", "Was darf ich heute loslassen?"),
+        310 to Extra("Optimismus", "Das Leben fühlt sich hoffnungsvoll an.", "Wozu sage ich heute bewusst Ja?"),
+        350 to Extra("Vergebung", "Das Leben fühlt sich harmonisch an.", "Wem oder was kann ich heute etwas verzeihen?"),
+        400 to Extra("Verständnis", "Das Leben fühlt sich sinnvoll an.", "Was habe ich in letzter Zeit wirklich verstanden?"),
+        500 to Extra("Ehrfurcht", "Das Leben fühlt sich wohlwollend an.", "Wem schenke ich heute meine volle Aufmerksamkeit?"),
+        540 to Extra("Gelassene Freude", "Das Leben fühlt sich vollständig an.", "Was berührt mich heute?"),
+        600 to Extra("Tiefe Ruhe", "Das Leben fühlt sich vollkommen an.", "Was brauche ich nicht mehr?"),
+        700 to Extra("Unbeschreiblich", "Das Leben ist, wie es ist.", "Was bleibt, wenn ich nichts sein muss?")
+    )
+    fun extra(l: Level): Extra = extras.getValue(l.v)
+
+    val glossary = listOf(
+        "Skala" to "Eine Reihe von Stufen von 20 bis 700. Sie geht auf den Arzt David Hawkins zurück. Die Zahlen sind ein Ordnungssystem, keine Messwerte.",
+        "Schwelle bei 200" to "Bis 200 kostet ein Zustand viel Kraft und bringt wenig Wirkung (Überleben). Ab 200 trägt dich deine Energie (Gestalten). Das ist keine Wertung, sondern eine Beschreibung.",
+        "Überlebensmodus" to "Stufen von Scham bis Stolz. Hier schützt du dich. Das ist menschlich und kein Versagen.",
+        "Wandel" to "Stufen von Mut bis Akzeptanz. Du übernimmst Verantwortung und öffnest dich.",
+        "Schöpfermodus" to "Stufen ab Vernunft. Du gestaltest und verbindest dich mit anderen.",
+        "Begleitgefühl" to "Das Gefühl, das typischerweise zu einer Stufe gehört, zum Beispiel Besorgnis bei Angst.",
+        "Lebensbild" to "Wie sich das Leben auf dieser Stufe anfühlt.",
+        "Selbsteinschätzung" to "Die Einordnung beruht nur auf deinen Antworten und ist ein Momentbild. Sie ist keine Diagnose.",
+        "Hz / Frequenz" to "Manche Bilder ordnen den Stufen Hertz-Werte zu. Das ist eine bildliche Darstellung, keine physikalische Messung. Die App verwendet keine Hertz-Angaben."
+    )
+
     fun nearest(v: Int): Level = levels.minByOrNull { Math.abs(it.v - v) }!!
     fun byValue(v: Int): Level = levels.firstOrNull { it.v == v } ?: nearest(v)
     fun next(l: Level): Level? = levels.getOrNull(levels.indexOf(l) + 1)

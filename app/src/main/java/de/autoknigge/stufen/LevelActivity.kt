@@ -12,6 +12,9 @@ class LevelActivity : BaseActivity() {
             text(l.group, 13f, DIM, top = 0),
             text("So fühlt es sich an", 15f, GOLD, true, 8), text(l.feel),
             text("Typische Gedanken", 15f, GOLD, true, 12), text(l.thoughts),
+            text("Begleitgefühl", 15f, GOLD, true, 12), text(Data.extra(l).emotion),
+            text("Lebensbild", 15f, GOLD, true, 12), text(Data.extra(l).view),
+            text("Frage zum Nachdenken", 15f, GOLD, true, 12), text("„" + Data.extra(l).ask + "“"),
             accent = l.color
         ))
         val n = Data.next(l)
