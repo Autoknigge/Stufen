@@ -29,8 +29,9 @@ class MainActivity : BaseActivity() {
             layoutParams = android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { leftMargin = dp(22); bottomMargin = dp(12) }
         })
         content.addView(logo)
-        content.addView(text("Wer nimmt das wahr?", 22f, GOLD, true, 10).apply { gravity = Gravity.CENTER })
+        content.addView(text("Wer bin ich, wenn ich für einen Augenblick aufhöre, mich mit meinen Gedanken, Gefühlen und meiner Geschichte zu identifizieren?", 17f, GOLD, true, 10).apply { gravity = Gravity.CENTER })
         content.addView(text("Du bist nicht nur das, was du denkst, fühlst und erlebst. Du kannst dein Erleben wahrnehmen.", 15.5f, TEXT, top = 4).apply { gravity = Gravity.CENTER })
+        content.addView(button("🌌 Zurück zum Sein") { startActivity(Intent(this, SeinActivity::class.java)) })
         content.addView(button("✨ Die Reise beginnen") { startActivity(Intent(this, ReiseActivity::class.java)) })
         content.addView(button("👁 Das Bewusstsein hinter dem Erleben", R.drawable.bg_tile_gruen) { startActivity(Intent(this, BeobachterActivity::class.java)) }.apply { setTextColor(TEXT) })
 
