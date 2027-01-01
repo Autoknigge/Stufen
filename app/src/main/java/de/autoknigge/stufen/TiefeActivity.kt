@@ -57,7 +57,7 @@ class TiefeActivity : BaseActivity() {
             Triple("1. Gedanken und Bilder", "Du bist im Denken. Wende dich dem Körper zu: Wo spürst du gerade etwas?", 0xFF7A8CA8.toInt()),
             Triple("2. Körperempfindungen", "Bleibe bei der Empfindung. Frage dich: Gehört dazu ein Gefühl?", 0xFFB88A3E.toInt()),
             Triple("3. Gefühle", "Unruhe, Scham · Angst · Wut, Ekel · Verzweiflung, Hilflosigkeit · Schmerz. Daneben auch Lust und Freude. Lass das Gefühl da sein und nimm es an.", 0xFFC0643A.toInt()),
-            Triple("4. Tiefere Erfahrungen", "Leere, Stille, Ruhe, Frieden, Wohligkeit, Liebe. Sie zeigen sich oft von selbst, wenn du nichts erzwingst.", 0xFF3E8F7A.toInt())
+            Triple("4. Tiefere Erfahrungen", "Leere, Stille, Ruhe, Frieden, Liebe, Wohligkeit. Das ist das, wohin diese Übung führt. Sie zeigen sich von selbst, wenn das Gefühl vollständig da sein darf.", 0xFF3E8F7A.toInt())
         ).forEach { (t, h, col) ->
             content.addView(card(text(t, 18f, TEXT, true, 0), accent = col).apply { setOnClickListener { hint.text = h } })
         }
@@ -144,12 +144,37 @@ class TiefeActivity : BaseActivity() {
         content.addView(pause())
     }
 
+    private val tiefe = listOf(
+        "Leere" to "Leere ist kein Mangel. Sie ist weiter Raum, in dem nichts gebraucht wird. Lass sie weit werden.",
+        "Stille" to "Stille liegt unter dem Lärm der Gedanken und Gefühle. Sie war die ganze Zeit da. Ruhe darin.",
+        "Ruhe" to "Ruhe breitet sich aus, wenn nichts mehr getan werden muss. Lass deinen Körper schwer werden und getragen sein.",
+        "Frieden" to "Frieden ist das Ende des inneren Kampfes. Nichts muss anders sein, als es gerade ist.",
+        "Liebe" to "Liebe nimmt alles an, was ist, auch dich. Lass sie den ganzen Raum füllen, ohne etwas zu tun.",
+        "Wohligkeit" to "Wohligkeit ist eine Wärme im Körper, die sich von selbst ausbreitet. Genieße sie, ohne sie festzuhalten."
+    )
+
     private fun tiefer(pre: String) {
+        if (pre.isNotEmpty()) { verweilen(pre); return }
         inHub = false; reset()
         content.addView(text("Schritt 6 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Was zeigt sich darunter?", 24f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
-        content.addView(text("Vielleicht Leere, Stille, Ruhe, Frieden, Wohligkeit oder Liebe. Vielleicht auch nichts davon. Beides ist in Ordnung.", 16f, TEXT, top = 10).apply { gravity = Gravity.CENTER })
-        listOf("Leere", "Stille", "Ruhe", "Frieden", "Wohligkeit", "Liebe", "Nichts Besonderes").forEach { w -> content.addView(button(w, R.drawable.bg_tile_gruen) { ende() }.apply { setTextColor(TEXT); textSize = 16f; minHeight = dp(46) }) }
+        content.addView(text("Unter den Gefühlen liegen die tiefen Erfahrungen. Sie sind das, wohin diese Übung führt. Du kannst sie nicht machen, nur zulassen.", 16f, TEXT, top = 10).apply { gravity = Gravity.CENTER })
+        content.addView(text("Was ist jetzt da?", 16f, GOLD, true, 12).apply { gravity = Gravity.CENTER })
+        tiefe.forEach { (w, _) -> content.addView(button(w, R.drawable.bg_tile_gruen) { verweilen(w) }.apply { setTextColor(TEXT); textSize = 16f; minHeight = dp(46) }) }
+        content.addView(button("Noch nichts davon", R.drawable.bg_tile_ocker) { gefuehl() }.apply { textSize = 16f; minHeight = dp(46) })
+        content.addView(pause())
+    }
+
+    private fun verweilen(w: String) {
+        inHub = false; reset()
+        val txt = tiefe.firstOrNull { it.first == w }?.second ?: ""
+        content.addView(text("Schritt 6 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
+        content.addView(text(w, 30f, GOLD, true, 14).apply { gravity = Gravity.CENTER })
+        content.addView(text(txt, 18f, TEXT, top = 14).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.25f) })
+        content.addView(text("Verweile, so lange du magst. Es gibt nichts zu tun.", 15f, GOLD, top = 14).apply { gravity = Gravity.CENTER })
+        content.addView(clock(120))
+        content.addView(button("Weiter zum Abschluss") { ende() })
+        content.addView(button("Ein anderes Gefühl erkunden", R.drawable.bg_tile_ocker) { gefuehl() })
         content.addView(pause())
     }
 
