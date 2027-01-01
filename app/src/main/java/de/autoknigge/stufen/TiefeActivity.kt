@@ -41,7 +41,7 @@ class TiefeActivity : BaseActivity() {
     private fun hub() {
         inHub = true; reset()
         content.addView(image(R.drawable.img_gefuehl, 140, 0))
-        content.addView(text("Wenn du Gefühle nicht wegschiebst, sondern ihnen Raum gibst, öffnet sich darunter oft etwas Ruhigeres. Diese Übung führt dich Schritt für Schritt hinein.", 15.5f, TEXT))
+        content.addView(text("Es geht nicht um Verstehen oder Verändern. Es geht um Fallenlassen: nicht bewerten, sondern spüren und sein lassen. Wenn ein Gefühl da sein darf, öffnet sich darunter oft Ruhe, Stille und Frieden.", 15.5f, TEXT))
         content.addView(button("Allein mit der App") { intro() })
         content.addView(button("Zu zweit: Begleitung", R.drawable.bg_tile_ocker) { partner() })
         content.addView(button("Die Tiefen-Leiter", R.drawable.bg_tile_gruen) { leiter() }.apply { setTextColor(TEXT) })
@@ -69,6 +69,11 @@ class TiefeActivity : BaseActivity() {
     private fun intro() {
         inHub = false; reset()
         content.addView(text("Vorbereitung", 22f, GOLD, true, 0))
+        content.addView(card(
+            text("Der Kern dieser Übung", 13f, GOLD, true, 0),
+            text("Nicht bewerten.\nSpüren.\nSein lassen.\nFallen lassen.", 22f, GOLD, true, 6).apply { setLineSpacing(0f, 1.2f) },
+            text("Nichts muss anders werden. Kein Gefühl ist falsch. Du musst nichts herbeiführen, nur zulassen, was da ist, und dich hineinsinken lassen.", 15.5f, TEXT, top = 10)
+        ))
         content.addView(card(text("• Sitze bequem, die Füße am Boden.\n• Nimm dir 10 bis 15 Minuten Ruhe.\n• Du entscheidest, wie tief du gehst.\n• Du kannst jederzeit auf „Pause“ tippen.\n• Danach trinkst du etwas Wasser und gehst langsam in den Alltag zurück.", 16f, TEXT, top = 0)))
         content.addView(button("Ich bin bereit") { seufzer() })
         content.addView(back())
@@ -113,6 +118,7 @@ class TiefeActivity : BaseActivity() {
         clips = if (loopOnly) loop else first
         content.addView(text("Schritt 3 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Du bist dir $aware bewusst.", 24f, TEXT, true, 14).apply { gravity = Gravity.CENTER })
+        content.addView(text("Nicht bewerten. Nur spüren und sein lassen.", 13.5f, GOLD, top = 8).apply { gravity = Gravity.CENTER })
         val body = (if (atem) "Du kannst dir auch deines Atems bewusst werden.\n\n" else "") +
             "Du kannst auch tiefer fühlen.\n\nDu kannst gespannt sein, ob sich ein Gefühl zeigt.\n\nDu kannst dir auch eines Gefühls bewusst werden."
         content.addView(text(body, 17f, TEXT, top = 16).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f) })
@@ -127,6 +133,7 @@ class TiefeActivity : BaseActivity() {
         inHub = false; reset()
         content.addView(text("Schritt 4 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Welches Gefühl ist da?", 24f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
+        content.addView(text("Jedes Gefühl darf sein. Nichts davon ist falsch. Wähle es nicht aus, um es loszuwerden, sondern um es zu spüren.", 14.5f, TEXT, top = 8).apply { gravity = Gravity.CENTER })
         listOf("Unruhe", "Scham", "Angst", "Wut", "Ekel", "Verzweiflung", "Hilflosigkeit", "Schmerz", "Lust", "Freude").forEach { f ->
             content.addView(button(f, R.drawable.bg_tile_gruen) { feeling = f; ueberlassen() }.apply { setTextColor(TEXT); textSize = 16f; minHeight = dp(46) })
         }
@@ -138,6 +145,7 @@ class TiefeActivity : BaseActivity() {
         clips = listOf(R.raw.n06, R.raw.n07, R.raw.n08, R.raw.n09)
         content.addView(text("Schritt 5 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text(feeling, 26f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
+        content.addView(text("Du musst es nicht verstehen und nicht ändern. Spüre es, lass es sein und lass dich hineinfallen.", 14.5f, GOLD, top = 8).apply { gravity = Gravity.CENTER })
         content.addView(text("Du kannst das Gefühl vollständig annehmen.\n\nDu kannst dich dem Gefühl überlassen.\n\nDu kannst gespannt sein, wie stark es in dir ist.\n\nUnd das kann dir helfen, tiefer zu fallen.", 18f, TEXT, top = 18).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.25f) })
         content.addView(clock(60))
         content.addView(button("Weiter") { tiefer("") })
@@ -171,7 +179,7 @@ class TiefeActivity : BaseActivity() {
         content.addView(text("Schritt 6 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text(w, 30f, GOLD, true, 14).apply { gravity = Gravity.CENTER })
         content.addView(text(txt, 18f, TEXT, top = 14).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.25f) })
-        content.addView(text("Verweile, so lange du magst. Es gibt nichts zu tun.", 15f, GOLD, top = 14).apply { gravity = Gravity.CENTER })
+        content.addView(text("Verweile, so lange du magst. Es gibt nichts zu tun. Lass einfach alles sein.", 15f, GOLD, top = 14).apply { gravity = Gravity.CENTER })
         content.addView(clock(120))
         content.addView(button("Weiter zum Abschluss") { ende() })
         content.addView(button("Ein anderes Gefühl erkunden", R.drawable.bg_tile_ocker) { gefuehl() })
