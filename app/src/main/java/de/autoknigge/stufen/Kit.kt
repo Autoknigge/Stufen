@@ -238,19 +238,24 @@ class Voice(ctx: Context) {
         get() = prefs.getBoolean("voice", false)
         set(v) { prefs.edit().putBoolean("voice", v).apply(); if (!v) stop() }
 
-    /** Spielt die Aufnahmen nacheinander ab, mit langer Pause dazwischen. */
-    fun playClips(ctx: Context, ids: List<Int>, gap: Long = 7000) {
+    /** Spielt die Aufnahmen nacheinander ab (lange Pause dazwischen). Mit loop: danach diese Liste endlos, bis stop(). */
+    fun playClips(ctx: Context, ids: List<Int>, gap: Long = 7000, loop: List<Int>? = null) {
         if (!on) return
         stop()
         val g = ++gen
-        fun next(i: Int) {
-            if (g != gen || i >= ids.size) return
-            val m = android.media.MediaPlayer.create(ctx, ids[i]) ?: return
+        fun play(list: List<Int>, i: Int) {
+            if (g != gen) return
+            if (i >= list.size) {
+                val l = loop
+                if (l != null && l.isNotEmpty()) h.postDelayed({ play(l, 0) }, gap)
+                return
+            }
+            val m = android.media.MediaPlayer.create(ctx, list[i]) ?: return
             mp = m
-            m.setOnCompletionListener { it.release(); if (mp === it) mp = null; h.postDelayed({ next(i + 1) }, gap) }
+            m.setOnCompletionListener { it.release(); if (mp === it) mp = null; h.postDelayed({ play(list, i + 1) }, gap) }
             m.start()
         }
-        next(0)
+        play(ids, 0)
     }
 
     fun stop() { gen++; h.removeCallbacksAndMessages(null); try { mp?.release() } catch (_: Exception) {}; mp = null }

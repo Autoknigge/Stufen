@@ -18,9 +18,11 @@ class TiefeActivity : BaseActivity() {
 
     override fun onDestroy() { timer?.cancel(); super.onDestroy() }
 
-    private fun reset() { timer?.cancel(); content.removeAllViews(); clips = null; silent = false; content.post { content.addView(voiceToggle(), 0); if (!inHub) { val c = clips; if (c != null && voice.on) voice.playClips(this, c) else if (!silent) speakScreen() } } }
+    private fun reset() { timer?.cancel(); content.removeAllViews(); clips = null; loopClips = null; silent = false; content.post { content.addView(voiceToggle(), 0); if (!inHub) { val c = clips; if (c != null && voice.on) voice.playClips(this, c, loop = loopClips) else if (!silent) speakScreen() } } }
     private var clips: List<Int>? = null
     private var silent = false
+    private var loopClips: List<Int>? = null
+    private var awareClip = 0
     private var inHub = false
 
     private fun back() = text("‹ Zurück zur Übersicht", 14f, GOLD, top = 14).apply { gravity = Gravity.CENTER; setPadding(dp(8), dp(10), dp(8), dp(10)); setOnClickListener { hub() } }
@@ -83,7 +85,14 @@ class TiefeActivity : BaseActivity() {
         content.addView(pause())
     }
 
-    private val objects = listOf("deines Atems" to "Atem", "deiner Körperempfindung" to "Körperempfindung", "eines Gedankens" to "Gedanke", "eines Bildes" to "Bild", "eines Gefühls" to "Gefühl", "der Stille" to "Stille")
+    private class Obj(val gen: String, val nom: String, val clip: Int)
+    private val objects = listOf(
+        Obj("deines Atems", "Atem", R.raw.n02),
+        Obj("deiner Körperempfindung", "Körperempfindung", R.raw.obj_koerper),
+        Obj("eines Gedankens", "Gedanke", R.raw.obj_gedanke),
+        Obj("eines Gefühls", "Gefühl", R.raw.obj_gefuehl),
+        Obj("der Stille", "Stille", R.raw.obj_stille)
+    )
 
     private fun frage() {
         inHub = false; reset()
@@ -91,20 +100,25 @@ class TiefeActivity : BaseActivity() {
         content.addView(text("Schritt 2 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Wessen bist du dir bewusst?", 24f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
         content.addView(text("Wähle, was gerade am deutlichsten da ist.", 15.5f, TEXT, top = 10).apply { gravity = Gravity.CENTER })
-        objects.forEach { (gen, nom) -> content.addView(button(nom, R.drawable.bg_tile_gruen) { aware = gen; spiegeln() }.apply { setTextColor(TEXT) }) }
+        objects.forEach { o -> content.addView(button(o.nom, R.drawable.bg_tile_gruen) { aware = o.gen; awareClip = o.clip; spiegeln() }.apply { setTextColor(TEXT) }) }
         content.addView(pause())
     }
 
-    private fun spiegeln() {
+    private fun spiegeln(loopOnly: Boolean = false) {
         inHub = false; reset()
-        clips = if (aware.contains("Atems")) listOf(R.raw.n02, R.raw.n03, R.raw.n04, R.raw.n05) else listOf(R.raw.n04, R.raw.n05)
+        val atem = aware.contains("Atems")
+        val first = if (atem) listOf(R.raw.n02, R.raw.n03, R.raw.n04, R.raw.n05) else listOf(awareClip, R.raw.n04, R.raw.n05)
+        val loop = listOf(R.raw.loop_gefuehl, R.raw.n05)
+        loopClips = loop
+        clips = if (loopOnly) loop else first
         content.addView(text("Schritt 3 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Du bist dir $aware bewusst.", 24f, TEXT, true, 14).apply { gravity = Gravity.CENTER })
-        val dessen = if (aware.contains("Atems")) "deines Atems" else "dessen, was gerade da ist"
-        content.addView(text("Du kannst dir auch $dessen bewusst werden.\n\nDu kannst auch tiefer fühlen.\n\nDu kannst gespannt sein, ob sich ein Gefühl zeigt.", 17f, TEXT, top = 16).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f) })
-        content.addView(clock(50))
+        val body = (if (atem) "Du kannst dir auch deines Atems bewusst werden.\n\n" else "") +
+            "Du kannst auch tiefer fühlen.\n\nDu kannst gespannt sein, ob sich ein Gefühl zeigt.\n\nDu kannst dir auch eines Gefühls bewusst werden."
+        content.addView(text(body, 17f, TEXT, top = 16).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f) })
+        content.addView(text("Die letzten beiden Sätze wiederholen sich, bis ein Gefühl da ist.", 12.5f, DIM, top = 8).apply { gravity = Gravity.CENTER })
         content.addView(button("Ein Gefühl zeigt sich") { gefuehl() })
-        content.addView(button("Noch nicht: dabei bleiben", R.drawable.bg_tile_ocker) { spiegeln() })
+        content.addView(button("Noch nicht: dabei bleiben", R.drawable.bg_tile_ocker) { spiegeln(true) })
         content.addView(button("Es zeigt sich Stille oder Ruhe", R.drawable.bg_tile_gruen) { tiefer("Stille") }.apply { setTextColor(TEXT) })
         content.addView(pause())
     }
@@ -113,7 +127,7 @@ class TiefeActivity : BaseActivity() {
         inHub = false; reset()
         content.addView(text("Schritt 4 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Welches Gefühl ist da?", 24f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
-        listOf("Unruhe", "Scham", "Angst", "Wut", "Ekel", "Verzweiflung", "Hilflosigkeit", "Schmerz", "Traurigkeit", "Lust", "Freude").forEach { f ->
+        listOf("Unruhe", "Scham", "Angst", "Wut", "Ekel", "Verzweiflung", "Hilflosigkeit", "Schmerz", "Lust", "Freude").forEach { f ->
             content.addView(button(f, R.drawable.bg_tile_gruen) { feeling = f; ueberlassen() }.apply { setTextColor(TEXT); textSize = 16f; minHeight = dp(46) })
         }
         content.addView(pause())
