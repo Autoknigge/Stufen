@@ -23,7 +23,7 @@ class SeinActivity : BaseActivity() {
     // ---------- Hilfen ----------
     private fun start(speak: Boolean = false) {
         timer?.cancel(); content.removeAllViews()
-        content.post { content.addView(voiceToggle(), 0); if (speak) speakScreen() }
+        /* kein Ton in diesem Modul */
     }
 
     private fun back() = text("‹ Zurück zur Übersicht", 14f, GOLD, top = 14).apply {

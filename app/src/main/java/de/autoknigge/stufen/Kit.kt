@@ -71,20 +71,8 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
-    /** Liest alle Textfelder des aktuellen Inhalts vor (ohne Knoepfe, Zaehler, Punkte). */
-    fun speakScreen() {
-        if (!voice.on) return
-        val parts = ArrayList<String>()
-        fun walk(v: View) {
-            if (v is ViewGroup) { for (i in 0 until v.childCount) walk(v.getChildAt(i)); return }
-            if (v is TextView && !v.isClickable) {
-                val t = v.text.toString().trim()
-                if (t.length > 3 && !t.contains("●") && !t.startsWith("Vorlesen") && !t.matches(Regex("[0-9 /✓]+"))) parts.add(t)
-            }
-        }
-        walk(content)
-        voice.say(parts)
-    }
+    /** Frueher: Android-Stimme. Bewusst ohne Funktion, es werden nur eigene Aufnahmen abgespielt. */
+    fun speakScreen() {}
 
     fun text(s: String, size: Float = 16f, color: Int = TEXT, bold: Boolean = false, top: Int = 8): TextView =
         TextView(this).apply {
@@ -240,50 +228,18 @@ object Diary {
 }
 
 
-/** Einfache Sprachausgabe ueber die Android-Sprachsynthese (Deutsch, langsam, mit Pausen). */
+/** Spielt ausschliesslich eigene Aufnahmen (res/raw) ab. Keine Sprachsynthese. */
 class Voice(ctx: Context) {
     private val prefs = ctx.applicationContext.getSharedPreferences("stufen", Context.MODE_PRIVATE)
-    private var tts: android.speech.tts.TextToSpeech? = null
-    private var ready = false
-    private var pending: List<String>? = null
+    private var mp: android.media.MediaPlayer? = null
+    private val h = android.os.Handler(android.os.Looper.getMainLooper())
+    private var gen = 0
     var on: Boolean
         get() = prefs.getBoolean("voice", false)
         set(v) { prefs.edit().putBoolean("voice", v).apply(); if (!v) stop() }
 
-    init {
-        tts = android.speech.tts.TextToSpeech(ctx.applicationContext) { st ->
-            if (st == android.speech.tts.TextToSpeech.SUCCESS) {
-                val r = tts?.setLanguage(java.util.Locale.GERMAN)
-                ready = r != android.speech.tts.TextToSpeech.LANG_MISSING_DATA && r != android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED
-                tts?.setSpeechRate(0.85f)
-                pending?.let { p -> pending = null; say(p) }
-            }
-        }
-    }
-
-    private fun clean(t: String) = t.replace(Regex("[•●○✓⏸‹›👁✨🌊🔊🔈]"), "").replace("„", "").replace("“", "").replace("…", ", ").trim()
-
-    fun say(parts: List<String>) {
-        if (!on) return
-        if (!ready) { pending = parts; return }
-        val e = tts ?: return
-        e.stop()
-        var first = true
-        parts.forEach { block ->
-            block.split("\n").map { clean(it) }.filter { it.isNotEmpty() }.forEach { line ->
-                e.speak(line, if (first) android.speech.tts.TextToSpeech.QUEUE_FLUSH else android.speech.tts.TextToSpeech.QUEUE_ADD, null, "v")
-                e.playSilentUtterance(900, android.speech.tts.TextToSpeech.QUEUE_ADD, "p")
-                first = false
-            }
-        }
-    }
-
-    private var mp: android.media.MediaPlayer? = null
-    private val h = android.os.Handler(android.os.Looper.getMainLooper())
-    private var gen = 0
-
-    /** Spielt aufgenommene Saetze nacheinander ab (mit Pause dazwischen). */
-    fun playClips(ctx: Context, ids: List<Int>, gap: Long = 2500) {
+    /** Spielt die Aufnahmen nacheinander ab, mit langer Pause dazwischen. */
+    fun playClips(ctx: Context, ids: List<Int>, gap: Long = 7000) {
         if (!on) return
         stop()
         val g = ++gen
@@ -297,6 +253,6 @@ class Voice(ctx: Context) {
         next(0)
     }
 
-    fun stop() { gen++; h.removeCallbacksAndMessages(null); try { mp?.release() } catch (_: Exception) {}; mp = null; tts?.stop() }
-    fun shutdown() { stop(); tts?.shutdown(); tts = null }
+    fun stop() { gen++; h.removeCallbacksAndMessages(null); try { mp?.release() } catch (_: Exception) {}; mp = null }
+    fun shutdown() { stop() }
 }

@@ -49,7 +49,7 @@ class BeobachterActivity : BaseActivity() {
     }
 
     private fun head(n: Int) {
-        timer?.cancel(); content.removeAllViews(); content.post { content.addView(voiceToggle(), 0); speakScreen() }
+        timer?.cancel(); content.removeAllViews(); 
         content.addView(text((0..4).joinToString("  ") { if (it <= n) "●" else "○" }, 14f, GOLD, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Übung ${n + 1} von 5", 13f, DIM, top = 6).apply { gravity = Gravity.CENTER })
         content.addView(text(titles[n], 24f, GOLD, true, 4).apply { gravity = Gravity.CENTER })

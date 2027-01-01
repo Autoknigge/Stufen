@@ -43,7 +43,5 @@ class ReiseActivity : BaseActivity() {
             content.addView(button("Zum Start", R.drawable.bg_tile_ocker) { finish() })
         }
         if (i > 0) content.addView(text("‹ Zurück", 15f, GOLD, top = 12).apply { gravity = Gravity.CENTER; setPadding(dp(8), dp(10), dp(8), dp(10)); setOnClickListener { show(i - 1) } })
-        content.addView(voiceToggle())
-        speakScreen()
     }
 }

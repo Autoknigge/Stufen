@@ -83,7 +83,7 @@ class TiefeActivity : BaseActivity() {
         content.addView(pause())
     }
 
-    private val objects = listOf("meines Atems" to "Atem", "einer Körperempfindung" to "Körperempfindung", "eines Gedankens" to "Gedanke", "eines Bildes" to "Bild", "eines Gefühls" to "Gefühl", "der Stille" to "Stille")
+    private val objects = listOf("deines Atems" to "Atem", "deiner Körperempfindung" to "Körperempfindung", "eines Gedankens" to "Gedanke", "eines Bildes" to "Bild", "eines Gefühls" to "Gefühl", "der Stille" to "Stille")
 
     private fun frage() {
         inHub = false; reset()
@@ -97,11 +97,12 @@ class TiefeActivity : BaseActivity() {
 
     private fun spiegeln() {
         inHub = false; reset()
-        if (aware.contains("Atems")) clips = listOf(R.raw.n02, R.raw.n03, R.raw.n04, R.raw.n05)
+        clips = if (aware.contains("Atems")) listOf(R.raw.n02, R.raw.n03, R.raw.n04, R.raw.n05) else listOf(R.raw.n04, R.raw.n05)
         content.addView(text("Schritt 3 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text("Du bist dir $aware bewusst.", 24f, TEXT, true, 14).apply { gravity = Gravity.CENTER })
-        content.addView(text("Bleibe einen Moment dabei. Du kannst dir auch weiter dessen bewusst sein, was gerade da ist.\n\nDu kannst auch tiefer fühlen.\n\nDu kannst offen sein, oder gespannt, ob sich ein Gefühl zeigt.", 17f, TEXT, top = 16).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f) })
-        content.addView(clock(40))
+        val dessen = if (aware.contains("Atems")) "deines Atems" else "dessen, was gerade da ist"
+        content.addView(text("Du kannst dir auch $dessen bewusst werden.\n\nDu kannst auch tiefer fühlen.\n\nDu kannst gespannt sein, ob sich ein Gefühl zeigt.", 17f, TEXT, top = 16).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f) })
+        content.addView(clock(50))
         content.addView(button("Ein Gefühl zeigt sich") { gefuehl() })
         content.addView(button("Noch nicht: dabei bleiben", R.drawable.bg_tile_ocker) { spiegeln() })
         content.addView(button("Es zeigt sich Stille oder Ruhe", R.drawable.bg_tile_gruen) { tiefer("Stille") }.apply { setTextColor(TEXT) })
@@ -123,7 +124,7 @@ class TiefeActivity : BaseActivity() {
         clips = listOf(R.raw.n06, R.raw.n07, R.raw.n08, R.raw.n09)
         content.addView(text("Schritt 5 von 6", 13f, DIM, top = 0).apply { gravity = Gravity.CENTER })
         content.addView(text(feeling, 26f, GOLD, true, 6).apply { gravity = Gravity.CENTER })
-        content.addView(text("Du kannst das Gefühl vollständig annehmen.\n\nDu kannst dich dem Gefühl überlassen.\n\nDu kannst gespannt sein, wie stark es in dir ist.\n\nUnd das kann dir helfen, tiefer anzukommen.", 18f, TEXT, top = 18).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.25f) })
+        content.addView(text("Du kannst das Gefühl vollständig annehmen.\n\nDu kannst dich dem Gefühl überlassen.\n\nDu kannst gespannt sein, wie stark es in dir ist.\n\nUnd das kann dir helfen, tiefer zu fallen.", 18f, TEXT, top = 18).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.25f) })
         content.addView(clock(60))
         content.addView(button("Weiter") { tiefer("") })
         content.addView(pause())
@@ -173,7 +174,7 @@ class TiefeActivity : BaseActivity() {
             "Spiegle möglichst wörtlich: „Du bist dir deines Atems bewusst.“",
             "Wenn es tiefer geht: „Du kannst auch tiefer fühlen.“ „Du kannst offen sein, ob sich ein Gefühl zeigt.“",
             "Wenn ein Gefühl da ist: „Du kannst dich diesem Gefühl überlassen.“ „Du kannst es vollständig annehmen.“ „Du kannst gespannt sein, wie stark es in dir ist.“",
-            "„Und das kann dir helfen, tiefer anzukommen.“",
+            "„Und das kann dir helfen, tiefer zu fallen.“",
             "Am Ende: „Du kannst jetzt die Augen öffnen.“"
         ).forEachIndexed { i, s -> content.addView(card(text("${i + 1}. $s", 15.5f, TEXT, top = 0))) }
         content.addView(back())
