@@ -9,6 +9,7 @@ class ScaleActivity : BaseActivity() {
         page("Die Stufen")
         content.addView(image(R.drawable.img_stufen, 150))
         content.addView(text("Von unten nach oben: von Überleben über Wandel zu Gestalten. Tippe auf eine Stufe.", 15f, TEXT))
+        content.addView(button("Schaubild: Emotionale Frequenz", R.drawable.bg_tile_ocker) { startActivity(android.content.Intent(this, SchaubildActivity::class.java)) })
         content.addView(text("Die Skala führt nicht zu etwas, das du noch nicht bist. Sie beschreibt, wie sich deine Wahrnehmung gerade anfühlt, nicht den Wert deines Seins.", 13.5f, GOLD, top = 4))
         val typ = Types.get(this)
         val lens = intent.getBooleanExtra("lens", false) && typ != null
